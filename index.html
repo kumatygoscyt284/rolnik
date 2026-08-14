@@ -1,728 +1,471 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lemoniada spod Biedry 🍋</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍋</text></svg>">
-    <style>
-        :root {
-            --yellow-overlay: rgba(255, 200, 0, 0.38);
-            --fire-dark-bg: #1a0a00;
-            --warm-bg: #fff9e6;
-            --card-bg: #ffffff;
-            --text-dark: #2d1f00;
-            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.12);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lemoniada spod biedry 🍋 | Nowy Sącz</title>
+<meta name="description" content="Lemoniada spod biedry - osiedlowe stanowisko z lemoniadą przy Biedronce, Batalionów Chłopskich 18, Nowy Sącz. Mała 3 zł, duża 5 zł. Można BLIKIEM!">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍋</text></svg>">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+/* ============ RESET / PODSTAWY ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #4a2a00 0%, transparent 60%),
+    linear-gradient(180deg,#1b1205 0%,#251705 40%,#140d03 100%);
+  background-attachment:fixed;
+  color:#fff8e1;
+  overflow-x:hidden;
+  line-height:1.55;
+}
+img{display:block;max-width:100%}
+.wrap{width:min(1100px,92vw);margin-inline:auto}
+section{padding:clamp(28px,5vw,55px) 0}
 
-        html {
-            scroll-behavior: smooth;
-        }
+/* ============ BANER GÓRNY (HERO) ============ */
+.hero{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  isolation:isolate;
+  border-bottom:4px solid #ffd400;
+  box-shadow:0 10px 40px rgba(0,0,0,.6);
+}
+.hero__img{
+  width:100%;
+  height:auto;
+  display:block;
+  /* delikatne "ożółcenie" zdjęcia */
+  filter:saturate(1.25) contrast(1.05) sepia(.28) brightness(.92);
+}
+/* ŻÓŁTY FILTR na całym banerze */
+.hero__yellow{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,
+     rgba(255,214,0,.55) 0%,
+     rgba(255,180,0,.45) 55%,
+     rgba(255,140,0,.50) 100%);
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+/* MIEJSCOWE przyciemnienie – żeby napis się NIE WTAPIAŁ */
+.hero__scrim{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,0) 75%),
+    linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.45) 100%);
+  pointer-events:none;
+}
+.hero__content{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:12px;
+}
+.hero h1{
+  font-size:clamp(1.9rem,7.2vw,5.2rem);
+  font-weight:900;
+  letter-spacing:.5px;
+  line-height:1.05;
+  color:#fff;
+  text-shadow:
+     0 0 2px #000,
+     2px 2px 0 #7a4a00,
+     0 4px 18px rgba(0,0,0,.95),
+     0 0 45px rgba(255,196,0,.65);
+}
+.hero h1 .lemon{filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.hero__sub{
+  margin-top:.6em;
+  font-size:clamp(.75rem,2.4vw,1.3rem);
+  font-weight:700;
+  color:#ffe680;
+  text-shadow:0 2px 10px rgba(0,0,0,.95);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--warm-bg);
-            color: var(--text-dark);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
-        }
+/* ============ NAPIS Z EFEKTEM OGNIA (wyraźny + lekki) ============ */
+.fire-box{
+  text-align:center;
+  padding:clamp(18px,4vw,34px) clamp(14px,4vw,34px);
+  background:rgba(0,0,0,.55);
+  border:2px solid rgba(255,150,0,.45);
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(255,110,0,.25) inset, 0 10px 30px rgba(0,0,0,.5);
+}
+.fire-text{
+  position:relative;
+  display:inline-block;
+  font-size:clamp(1.15rem,3.6vw,2.3rem);
+  font-weight:900;
+  line-height:1.35;
+  letter-spacing:.3px;
 
-        .page-wrapper {
-            width: 100%;
-            max-width: 1200px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
+  /* czytelny gradient ognia na literach */
+  background:linear-gradient(0deg,
+      #ff2a00 0%, #ff6a00 22%, #ff9d00 42%,
+      #ffcf1a 62%, #ffe97a 80%, #fffbe0 100%);
+  background-size:100% 220%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
 
-        /* ========== BANNER SECTION ========== */
-        .banner-section {
-            position: relative;
-            width: 100%;
-            overflow: hidden;
-            background: #000;
-            border-bottom: 4px solid #ff9800;
-        }
+  /* tylko background-position -> płynnie, bez lagów */
+  animation:flame 3.2s ease-in-out infinite alternate;
+  will-change:background-position;
+}
+/* czarny kontur POD tekstem = maksymalna wyrazistość */
+.fire-text::before{
+  content:attr(data-text);
+  position:absolute;
+  left:0;top:0;
+  z-index:-1;
+  color:#180800;
+  -webkit-text-stroke:.22em #180800;
+  text-shadow:0 0 18px rgba(255,90,0,.85), 0 0 40px rgba(255,60,0,.5);
+  pointer-events:none;
+}
+@keyframes flame{
+  0%  {background-position:0 0}
+  100%{background-position:0 100%}
+}
+.flames{
+  font-size:clamp(1.4rem,4vw,2.2rem);
+  letter-spacing:.35em;
+  margin-bottom:.35em;
+}
+.flames span{display:inline-block;animation:dance 1.6s ease-in-out infinite}
+.flames span:nth-child(2){animation-delay:.2s}
+.flames span:nth-child(3){animation-delay:.4s}
+.flames span:nth-child(4){animation-delay:.6s}
+.flames span:nth-child(5){animation-delay:.8s}
+@keyframes dance{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%    {transform:translateY(-9px) scale(1.12)}
+}
 
-        .banner-section img {
-            display: block;
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-            pointer-events: none;
-            user-select: none;
-        }
+/* ============ KARTY / INFO ============ */
+.card{
+  background:linear-gradient(160deg,rgba(255,214,0,.12),rgba(255,255,255,.05));
+  border:2px solid rgba(255,214,0,.35);
+  border-radius:22px;
+  padding:clamp(20px,4vw,36px);
+  box-shadow:0 14px 40px rgba(0,0,0,.45);
+  text-align:center;
+}
+h2{
+  font-size:clamp(1.4rem,4.6vw,2.4rem);
+  font-weight:900;
+  color:#ffd400;
+  text-shadow:0 3px 12px rgba(0,0,0,.7);
+  margin-bottom:.5em;
+}
+.addr{
+  font-size:clamp(1rem,2.9vw,1.35rem);
+  font-weight:700;
+  color:#fff;
+}
+.addr small{display:block;font-weight:500;color:#ffe9a8;font-size:.85em;margin-top:.4em}
 
-        .banner-section .yellow-filter {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: var(--yellow-overlay);
-            pointer-events: none;
-            z-index: 2;
-            mix-blend-mode: multiply;
-        }
+/* PRZYCISKI */
+.btn{
+  display:inline-block;
+  margin-top:18px;
+  padding:15px 30px;
+  font-size:clamp(1rem,2.8vw,1.25rem);
+  font-weight:900;
+  text-decoration:none;
+  color:#231400;
+  background:linear-gradient(180deg,#ffe95c 0%,#ffc400 55%,#ff9f00 100%);
+  border-radius:999px;
+  border:3px solid #fff3b0;
+  box-shadow:0 8px 0 #b06f00, 0 14px 28px rgba(0,0,0,.5);
+  transition:transform .12s ease, box-shadow .12s ease, filter .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(6px);box-shadow:0 2px 0 #b06f00,0 6px 14px rgba(0,0,0,.5)}
+.btn--blue{
+  color:#fff;
+  background:linear-gradient(180deg,#4fc3ff 0%,#1e88e5 55%,#0d47a1 100%);
+  border-color:#bde3ff;
+  box-shadow:0 8px 0 #08306b, 0 14px 28px rgba(0,0,0,.5);
+}
+.btn--blue:active{box-shadow:0 2px 0 #08306b,0 6px 14px rgba(0,0,0,.5)}
 
-        .banner-section .banner-overlay-text {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 3;
-            text-align: center;
-            width: 90%;
-            pointer-events: none;
-        }
+/* ============ CENNIK ============ */
+.prices{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+  margin-top:22px;
+}
+.price{
+  background:rgba(0,0,0,.45);
+  border:2px dashed rgba(255,214,0,.6);
+  border-radius:20px;
+  padding:22px 14px;
+  transition:transform .2s ease;
+}
+.price:hover{transform:translateY(-6px)}
+.price .emo{font-size:clamp(2.6rem,10vw,4rem);line-height:1;display:block}
+.price .name{font-size:clamp(1rem,3vw,1.3rem);font-weight:700;margin:.35em 0 .15em}
+.price .cost{
+  font-size:clamp(1.8rem,6vw,2.6rem);
+  font-weight:900;
+  color:#ffd400;
+  text-shadow:0 3px 10px rgba(0,0,0,.7);
+}
 
-        .banner-overlay-text h1 {
-            font-size: clamp(2rem, 5vw, 4.5rem);
-            font-weight: 900;
-            color: #ffffff;
-            text-shadow:
-                0 0 10px rgba(0, 0, 0, 0.9),
-                0 0 30px rgba(0, 0, 0, 0.8),
-                0 0 60px rgba(0, 0, 0, 0.7),
-                0 4px 8px rgba(0, 0, 0, 0.9),
-                0 8px 16px rgba(0, 0, 0, 0.8);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            line-height: 1.2;
-        }
+/* ============ MOŻNA BLIKIEM (skacze i tańczy) ============ */
+.blik-wrap{text-align:center;perspective:600px}
+.blik{
+  display:inline-block;
+  font-size:clamp(1.5rem,6.5vw,3.4rem);
+  font-weight:900;
+  padding:.35em .9em;
+  border-radius:999px;
+  color:#fff;
+  background:linear-gradient(120deg,#0b1a5e,#1b3fbf,#00c2ff,#1b3fbf,#0b1a5e);
+  background-size:300% 100%;
+  border:3px solid #ffffff;
+  box-shadow:0 10px 30px rgba(0,60,255,.45),0 0 0 6px rgba(255,255,255,.08);
+  text-shadow:0 3px 10px rgba(0,0,0,.6);
+  animation:jump 1.1s cubic-bezier(.3,.7,.4,1) infinite, wiggle 2.2s ease-in-out infinite, shine 6s linear infinite;
+  will-change:transform;
+}
+@keyframes jump{
+  0%,100%{transform:translateY(0) scaleY(1)}
+  20%    {transform:translateY(-26px) scaleY(1.06)}
+  45%    {transform:translateY(0) scaleY(.94)}
+  60%    {transform:translateY(-10px)}
+  80%    {transform:translateY(0) scaleY(.98)}
+}
+@keyframes wiggle{
+  0%,100%{rotate:-4deg}
+  50%    {rotate:4deg}
+}
+@keyframes shine{
+  0%{background-position:0% 50%}
+  100%{background-position:300% 50%}
+}
 
-        /* ========== FIRE TEXT SECTION ========== */
-        .fire-section {
-            width: 100%;
-            background: var(--fire-dark-bg);
-            padding: 3rem 1.5rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            border-bottom: 3px solid #ff5722;
-        }
+/* ============ BANER DOLNY (powiększony, boki ucięte) ============ */
+.banner2{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  border-block:4px solid #ffd400;
+  box-shadow:0 0 40px rgba(0,0,0,.6);
+  background:#120c02;
+}
+.banner2 img{
+  width:150%;                 /* powiększenie */
+  max-width:none;
+  margin-left:-25%;           /* ucięcie lewej i prawej strony -> środek większy */
+  filter:saturate(1.2) sepia(.2) brightness(.95);
+}
+.banner2__glow{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(255,200,0,.25),rgba(0,0,0,.25));
+  mix-blend-mode:overlay;pointer-events:none;
+}
+@media(min-width:900px){
+  .banner2 img{width:135%;margin-left:-17.5%}
+}
 
-        .fire-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(ellipse at center, rgba(80, 20, 0, 0.45) 0%, rgba(0, 0, 0, 0.85) 100%);
-            z-index: 1;
-            pointer-events: none;
-        }
+/* ============ ZEGARY / STOPKA ============ */
+footer{
+  margin-top:20px;
+  padding:34px 0 44px;
+  background:rgba(0,0,0,.55);
+  border-top:3px solid rgba(255,214,0,.5);
+  text-align:center;
+}
+.clocks{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+.clock{
+  background:rgba(255,214,0,.08);
+  border:2px solid rgba(255,214,0,.35);
+  border-radius:18px;
+  padding:16px 12px;
+}
+.clock h3{font-size:1rem;letter-spacing:1.5px;text-transform:uppercase;color:#ffd400;font-weight:800}
+.clock .time{
+  font-family:"Courier New",monospace;
+  font-size:clamp(1.9rem,7vw,2.8rem);
+  font-weight:900;
+  color:#fff;
+  text-shadow:0 0 16px rgba(255,190,0,.6);
+  letter-spacing:2px;
+}
+.clock .date{font-size:.9rem;color:#ffe9a8}
+.sign{font-size:.95rem;color:#ffe9a8}
+.sign strong{color:#ffd400}
+.tiny{font-size:.8rem;opacity:.7;margin-top:8px}
 
-        .fire-text {
-            position: relative;
-            z-index: 2;
-            font-size: clamp(1.3rem, 3vw, 2.4rem);
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.7;
-            letter-spacing: 0.3px;
-            max-width: 900px;
-            margin: 0 auto;
-            animation: fireFlicker 1.8s ease-in-out infinite alternate;
-            will-change: text-shadow;
-        }
-
-        @keyframes fireFlicker {
-            0% {
-                text-shadow:
-                    0 0 2px #fff,
-                    0 0 6px #ffe082,
-                    0 0 12px #ffb300,
-                    0 0 18px #ff6d00,
-                    0 0 26px #ff3d00,
-                    0 0 34px #d50000,
-                    0 0 42px #b71c1c,
-                    0 0 50px #880e4f;
-            }
-            25% {
-                text-shadow:
-                    0 0 3px #fff,
-                    0 0 8px #ffe082,
-                    0 0 14px #ffb300,
-                    0 0 22px #ff6d00,
-                    0 0 30px #ff3d00,
-                    0 0 38px #d50000,
-                    0 0 46px #b71c1c,
-                    0 0 54px #880e4f,
-                    0 0 60px #4a0024;
-            }
-            50% {
-                text-shadow:
-                    0 0 2px #fff,
-                    0 0 7px #ffe082,
-                    0 0 13px #ffb300,
-                    0 0 20px #ff6d00,
-                    0 0 28px #ff3d00,
-                    0 0 36px #d50000,
-                    0 0 44px #b71c1c,
-                    0 0 52px #880e4f;
-            }
-            75% {
-                text-shadow:
-                    0 0 3px #fff,
-                    0 0 9px #ffe082,
-                    0 0 15px #ffb300,
-                    0 0 23px #ff6d00,
-                    0 0 32px #ff3d00,
-                    0 0 40px #d50000,
-                    0 0 48px #b71c1c,
-                    0 0 56px #880e4f,
-                    0 0 62px #4a0024;
-            }
-            100% {
-                text-shadow:
-                    0 0 2px #fff,
-                    0 0 6px #ffe082,
-                    0 0 12px #ffb300,
-                    0 0 18px #ff6d00,
-                    0 0 26px #ff3d00,
-                    0 0 34px #d50000,
-                    0 0 42px #b71c1c,
-                    0 0 50px #880e4f;
-            }
-        }
-
-        /* ========== PRICES SECTION ========== */
-        .prices-section {
-            width: 100%;
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            background: var(--warm-bg);
-        }
-
-        .prices-title {
-            font-size: clamp(1.4rem, 3vw, 2rem);
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: #e65100;
-            letter-spacing: 0.5px;
-        }
-
-        .prices-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .price-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 2rem 2.5rem;
-            box-shadow: var(--shadow-soft);
-            border: 3px solid #ffcc02;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            flex: 1 1 220px;
-            max-width: 320px;
-        }
-
-        .price-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
-        }
-
-        .price-card .price-emoji {
-            font-size: 3.5rem;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .price-card .price-amount {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: #d84315;
-            letter-spacing: -0.5px;
-        }
-
-        .price-card .price-label {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #5d4037;
-            margin-top: 0.3rem;
-        }
-
-        .price-card .price-currency {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #8d6e63;
-        }
-
-        /* ========== BLIK TEXT ========== */
-        .blik-section {
-            width: 100%;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            background: #fff3cd;
-            border-top: 3px dashed #ff9800;
-            border-bottom: 3px dashed #ff9800;
-        }
-
-        .blik-dancing {
-            display: inline-block;
-            font-size: clamp(1.6rem, 4vw, 2.8rem);
-            font-weight: 900;
-            color: #e65100;
-            letter-spacing: 1px;
-            animation: blikBounce 0.9s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        @keyframes blikBounce {
-            0%,
-            100% {
-                transform: translateY(0) rotate(0deg) scale(1);
-            }
-            20% {
-                transform: translateY(-18px) rotate(-4deg) scale(1.05);
-            }
-            40% {
-                transform: translateY(0) rotate(0deg) scale(1);
-            }
-            60% {
-                transform: translateY(-12px) rotate(4deg) scale(1.03);
-            }
-            80% {
-                transform: translateY(0) rotate(0deg) scale(1);
-            }
-        }
-
-        .blik-emoji {
-            font-size: 2.5rem;
-            display: inline-block;
-            animation: blikEmojiWiggle 0.9s ease-in-out infinite;
-            will-change: transform;
-        }
-
-        @keyframes blikEmojiWiggle {
-            0%,
-            100% {
-                transform: rotate(0deg);
-            }
-            25% {
-                transform: rotate(-12deg);
-            }
-            75% {
-                transform: rotate(12deg);
-            }
-        }
-
-        /* ========== ZOOMED BANNER ========== */
-        .zoomed-banner-section {
-            width: 100%;
-            overflow: hidden;
-            position: relative;
-            background: #000;
-            border-bottom: 4px solid #ff9800;
-        }
-
-        .zoomed-banner-section .zoomed-banner-container {
-            width: 100%;
-            height: clamp(300px, 40vw, 500px);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .zoomed-banner-section img {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(1.45);
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-            user-select: none;
-            transform-origin: center center;
-        }
-
-        /* ========== KAROLEK SECTION ========== */
-        .karolek-section {
-            width: 100%;
-            padding: 3rem 1.5rem;
-            text-align: center;
-            background: var(--warm-bg);
-        }
-
-        .karolek-title {
-            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-            font-weight: 700;
-            color: #4e342e;
-            margin-bottom: 1.5rem;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            font-weight: 700;
-            text-decoration: none;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: none;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn:active {
-            transform: scale(0.96);
-        }
-
-        .btn-map {
-            background: linear-gradient(135deg, #ff6d00, #d50000);
-            color: #fff;
-            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-            padding: 1.2rem 2.5rem;
-            margin: 0.5rem;
-            box-shadow: 0 6px 25px rgba(213, 0, 0, 0.4);
-        }
-
-        .btn-map:hover {
-            background: linear-gradient(135deg, #ff9100, #e53935);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 35px rgba(213, 0, 0, 0.5);
-        }
-
-        .btn-karolek {
-            background: linear-gradient(135deg, #7c4dff, #2962ff);
-            color: #fff;
-            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-            padding: 1.2rem 2.5rem;
-            margin: 0.5rem;
-            box-shadow: 0 6px 25px rgba(41, 98, 255, 0.4);
-        }
-
-        .btn-karolek:hover {
-            background: linear-gradient(135deg, #9c6bff, #448aff);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 35px rgba(41, 98, 255, 0.5);
-        }
-
-        .map-info {
-            font-size: 1.1rem;
-            color: #5d4037;
-            margin-top: 0.8rem;
-            font-weight: 500;
-        }
-
-        .map-info .address {
-            font-weight: 700;
-            color: #bf360c;
-        }
-
-        /* ========== FOOTER ========== */
-        .footer {
-            width: 100%;
-            background: #1a0a00;
-            color: #ffcc80;
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            border-top: 4px solid #ff9800;
-        }
-
-        .footer-date {
-            font-size: clamp(1rem, 2vw, 1.3rem);
-            font-weight: 600;
-            color: #ffe0b2;
-            margin-bottom: 1.5rem;
-        }
-
-        .clocks-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 2rem;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .clock-box {
-            background: rgba(255, 152, 0, 0.1);
-            border: 2px solid rgba(255, 152, 0, 0.4);
-            border-radius: 16px;
-            padding: 1.2rem 1.8rem;
-            min-width: 200px;
-            flex: 1 1 200px;
-        }
-
-        .clock-label {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #ffb74d;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-        }
-
-        .clock-time {
-            font-size: clamp(1.5rem, 3vw, 2rem);
-            font-weight: 700;
-            color: #fff8e1;
-            font-variant-numeric: tabular-nums;
-            letter-spacing: 1px;
-            text-shadow: 0 0 10px rgba(255, 152, 0, 0.5);
-        }
-
-        .clock-date {
-            font-size: 0.9rem;
-            color: #ffcc80;
-            margin-top: 0.3rem;
-            opacity: 0.8;
-        }
-
-        /* ========== RESPONSIVE ========== */
-        @media (max-width: 768px) {
-            .banner-overlay-text h1 {
-                font-size: clamp(1.5rem, 5.5vw, 2.8rem);
-            }
-
-            .fire-text {
-                font-size: clamp(1.1rem, 3.5vw, 1.6rem);
-                line-height: 1.6;
-            }
-
-            .prices-container {
-                gap: 1rem;
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .price-card {
-                width: 90%;
-                max-width: 300px;
-                padding: 1.5rem 1.8rem;
-            }
-
-            .price-card .price-emoji {
-                font-size: 2.8rem;
-            }
-
-            .price-card .price-amount {
-                font-size: 2rem;
-            }
-
-            .zoomed-banner-section .zoomed-banner-container {
-                height: 280px;
-            }
-
-            .btn {
-                padding: 0.9rem 1.6rem;
-                font-size: 1rem;
-                width: 90%;
-                max-width: 350px;
-                display: block;
-                margin: 0.8rem auto;
-            }
-
-            .clocks-container {
-                flex-direction: column;
-                align-items: center;
-                gap: 1rem;
-            }
-
-            .clock-box {
-                width: 90%;
-                max-width: 280px;
-                min-width: unset;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .banner-overlay-text h1 {
-                font-size: clamp(1.2rem, 5vw, 2rem);
-            }
-
-            .fire-text {
-                font-size: 1rem;
-                line-height: 1.5;
-            }
-
-            .zoomed-banner-section .zoomed-banner-container {
-                height: 220px;
-            }
-
-            .blik-dancing {
-                font-size: 1.4rem;
-            }
-        }
-    </style>
+/* ============ DOSTĘPNOŚĆ: mniej ruchu ============ */
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
 </head>
+
 <body>
-    <div class="page-wrapper">
-        <!-- ============ BANNER SECTION ============ -->
-        <section class="banner-section">
-            <img src="banner_2048x916px.jpg" alt="Baner Lemonida spod Biedry" loading="lazy">
-            <div class="yellow-filter"></div>
-            <div class="banner-overlay-text">
-                <h1>🍋 Lemoniada spod Biedry 🍋</h1>
-            </div>
-        </section>
 
-        <!-- ============ FIRE TEXT SECTION ============ -->
-        <section class="fire-section">
-            <p class="fire-text">
-                🔥 Zapraszamy pod osiedlową Biedrę! 🔥<br>
-                Znajduje się tam <strong>GOREJĄCE STANOWISKO</strong> z lemoniadą,<br>
-                prowadzone przez <strong>GORĄCYCH CHŁOPAKÓW</strong> 😎🔥
-            </p>
-        </section>
+<!-- ========== 1. BANER Z NAPISEM ========== -->
+<header class="hero">
+  <img class="hero__img" src="baner_2048x916px.jpg" alt="Baner - Lemoniada spod biedry">
+  <div class="hero__yellow"></div>
+  <div class="hero__scrim"></div>
+  <div class="hero__content">
+    <h1><span class="lemon">🍋</span> Lemoniada spod biedry <span class="lemon">🍋</span></h1>
+    <div class="hero__sub">Nowy Sącz &bull; osiedlowy klasyk</div>
+  </div>
+</header>
 
-        <!-- ============ PRICES SECTION ============ -->
-        <section class="prices-section">
-            <h2 class="prices-title">📋 Cennik Lemoniady 📋</h2>
-            <div class="prices-container">
-                <div class="price-card">
-                    <span class="price-emoji">🥤</span>
-                    <div class="price-amount">3 zł</div>
-                    <div class="price-label">Mała Lemoniada</div>
-                    <span class="price-currency">(mały rozmiar)</span>
-                </div>
-                <div class="price-card">
-                    <span class="price-emoji">🍹</span>
-                    <div class="price-amount">5 zł</div>
-                    <div class="price-label">Duża Lemoniada</div>
-                    <span class="price-currency">(duży rozmiar)</span>
-                </div>
-            </div>
-        </section>
+<!-- ========== 2. NAPIS Z EFEKTEM OGNIA ========== -->
+<section>
+  <div class="wrap">
+    <div class="fire-box">
+      <div class="flames" aria-hidden="true">
+        <span>🔥</span><span>🔥</span><span>🔥</span><span>🔥</span><span>🔥</span>
+      </div>
+      <p class="fire-text" data-text="Zapraszamy pod osiedlową biedrę, znajduje się tam gorejące stanowisko z lemoniadą prowadzone przez gorących chłopaków">
+        Zapraszamy pod osiedlową biedrę, znajduje się tam gorejące stanowisko z lemoniadą prowadzone przez gorących chłopaków
+      </p>
+    </div>
+  </div>
+</section>
 
-        <!-- ============ BLIK SECTION ============ -->
-        <section class="blik-section">
-            <span class="blik-dancing">
-                💳 MOŻNA BLIKIEM! 💙
-            </span>
-            <span class="blik-emoji">✨</span>
-        </section>
+<!-- ========== 3. LOKALIZACJA + MAPA ========== -->
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>📍 Gdzie nas znajdziesz?</h2>
+      <p class="addr">
+        Pod Biedronką<br>
+        ul. Batalionów Chłopskich 18, Nowy Sącz
+        <small>Szukaj żółtego stanowiska i zapachu świeżych cytryn 🍋</small>
+      </p>
+      <a class="btn" href="https://maps.app.goo.gl/HkCoRXABcj8sBdSE6" target="_blank" rel="noopener">
+        🗺️ Wyświetl miejsce na mapie
+      </a>
+    </div>
+  </div>
+</section>
 
-        <!-- ============ ZOOMED BANNER ============ -->
-        <section class="zoomed-banner-section">
-            <div class="zoomed-banner-container">
-                <img src="banner_2048x916px.jpg" alt="Baner przybliżony" loading="lazy">
-            </div>
-        </section>
+<!-- ========== 4. CENNIK ========== -->
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>💰 Cennik</h2>
+      <div class="prices">
+        <div class="price">
+          <span class="emo">🥤</span>
+          <div class="name">Mała lemoniada</div>
+          <div class="cost">3 zł</div>
+        </div>
+        <div class="price">
+          <span class="emo">🍹</span>
+          <div class="name">Duża lemoniada</div>
+          <div class="cost">5 zł</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <!-- ============ KAROLEK SECTION ============ -->
-        <section class="karolek-section">
-            <h2 class="karolek-title">👋 Zapraszamy na stronę Karolka!</h2>
-            <a href="https://karolek.mobirisesite.com" target="_blank" rel="noopener noreferrer" class="btn btn-karolek">
-                🔗 Przejdź na stronę Karolka
-            </a>
-            <p class="map-info" style="margin-top: 2rem;">
-                📍 <strong>Znajdziesz nas pod Biedronką</strong><br>
-                <span class="address">Batalionów Chłopskich 18, Nowy Sącz</span>
-            </p>
-            <a href="https://maps.app.goo.gl/HkCoRXABcj8sBdSE6" target="_blank" rel="noopener noreferrer" class="btn btn-map">
-                🗺️ Wyświetl miejsce na mapie
-            </a>
-        </section>
+<!-- ========== 5. MOŻNA BLIKIEM ========== -->
+<section>
+  <div class="wrap blik-wrap">
+    <div class="blik">💸 MOŻNA BLIKIEM 💸</div>
+  </div>
+</section>
 
-        <!-- ============ FOOTER ============ -->
-        <footer class="footer">
-            <div class="footer-date">
-                📅 Strona stworzona 14.08.2026
-            </div>
-            <div class="clocks-container">
-                <div class="clock-box">
-                    <div class="clock-label">🇵🇱 Czas w Polsce</div>
-                    <div class="clock-time" id="clock-poland">--:--:--</div>
-                    <div class="clock-date" id="date-poland">--</div>
-                </div>
-                <div class="clock-box">
-                    <div class="clock-label">🏖️ Czas w Ciechocinku</div>
-                    <div class="clock-time" id="clock-ciechocinek">--:--:--</div>
-                    <div class="clock-date" id="date-ciechocinek">--</div>
-                </div>
-            </div>
-            <p style="margin-top: 1.5rem; font-size: 0.85rem; color: #ff8f00; opacity: 0.7;">
-                🍋 Lemoniada spod Biedry &mdash; orzeźwienie jakiego potrzebujesz! 🍋
-            </p>
-        </footer>
+<!-- ========== 6. BANER POWIĘKSZONY (boki ucięte) ========== -->
+<div class="banner2">
+  <img src="baner_2048x916px.jpg" alt="Lemoniada spod biedry - baner">
+  <div class="banner2__glow"></div>
+</div>
+
+<!-- ========== 7. STRONA KAROLKA ========== -->
+<section>
+  <div class="wrap">
+    <div class="card">
+      <h2>🤝 Zapraszamy na stronę Karolka</h2>
+      <p class="addr"><small>Kliknij i sprawdź, co u Karolka słychać!</small></p>
+      <a class="btn btn--blue" href="https://Karolek.mobirisesite.com" target="_blank" rel="noopener">
+        ➡️ Przejdź na stronę Karolka
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. STOPKA + ZEGARY ========== -->
+<footer>
+  <div class="wrap">
+    <div class="clocks">
+      <div class="clock">
+        <h3>🇵🇱 Czas w Polsce</h3>
+        <div class="time" id="czasPolska">--:--:--</div>
+        <div class="date" id="dataPolska">&nbsp;</div>
+      </div>
+      <div class="clock">
+        <h3>🛁 Czas w Ciechocinku</h3>
+        <div class="time" id="czasCiechocinek">--:--:--</div>
+        <div class="date" id="dataCiechocinek">&nbsp;</div>
+      </div>
     </div>
 
-    <script>
-        (function() {
-            function updateClocks() {
-                const now = new Date();
+    <p class="sign">Strona została zrobiona <strong>14.08.2026</strong></p>
+    <p class="sign">🍋 Lemoniada spod biedry &bull; Batalionów Chłopskich 18, Nowy Sącz 🍋</p>
+    <p class="tiny">Ciechocinek leży w Polsce, więc czas ten sam — ale i tak fajnie wiedzieć 😉</p>
+  </div>
+</footer>
 
-                // Opcje dla czasu w Polsce (Europe/Warsaw)
-                const polandTime = new Intl.DateTimeFormat('pl-PL', {
-                    timeZone: 'Europe/Warsaw',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: false
-                }).format(now);
+<script>
+/* ====== ZEGARY (Polska + Ciechocinek) ====== */
+(function(){
+  var STREFA = 'Europe/Warsaw'; // Polska i Ciechocinek = ta sama strefa
 
-                const polandDate = new Intl.DateTimeFormat('pl-PL', {
-                    timeZone: 'Europe/Warsaw',
-                    weekday: 'long',
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                }).format(now);
+  var fmtCzas = new Intl.DateTimeFormat('pl-PL', {
+    timeZone: STREFA, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+  });
+  var fmtData = new Intl.DateTimeFormat('pl-PL', {
+    timeZone: STREFA, weekday:'long', day:'2-digit', month:'long', year:'numeric'
+  });
 
-                // Ciechocinek jest w Polsce, więc ta sama strefa czasowa
-                const ciechocinekTime = new Intl.DateTimeFormat('pl-PL', {
-                    timeZone: 'Europe/Warsaw',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: false
-                }).format(now);
+  var elCzasPL = document.getElementById('czasPolska');
+  var elDataPL = document.getElementById('dataPolska');
+  var elCzasCH = document.getElementById('czasCiechocinek');
+  var elDataCH = document.getElementById('dataCiechocinek');
 
-                const ciechocinekDate = new Intl.DateTimeFormat('pl-PL', {
-                    timeZone: 'Europe/Warsaw',
-                    weekday: 'long',
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                }).format(now);
+  function tick(){
+    var teraz = new Date();
+    var czas = fmtCzas.format(teraz);
+    var data = fmtData.format(teraz);
 
-                // Aktualizacja DOM
-                document.getElementById('clock-poland').textContent = polandTime;
-                document.getElementById('date-poland').textContent = polandDate;
-                document.getElementById('clock-ciechocinek').textContent = ciechocinekTime;
-                document.getElementById('date-ciechocinek').textContent = ciechocinekDate;
-            }
+    elCzasPL.textContent = czas;
+    elDataPL.textContent = data;
+    elCzasCH.textContent = czas;
+    elDataCH.textContent = data;
+  }
 
-            // Natychmiastowe wywołanie i aktualizacja co 100ms dla płynności
-            updateClocks();
-            setInterval(updateClocks, 100);
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
 
-            // Obsługa błędu ładowania obrazu
-            document.querySelectorAll('img').forEach(img => {
-                img.addEventListener('error', function() {
-                    this.style.display = 'none';
-                    const parent = this.parentElement;
-                    const fallback = document.createElement('div');
-                    fallback.style.cssText =
-                        'width:100%;height:300px;background:linear-gradient(135deg,#ff9800,#ff5722);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;font-weight:bold;';
-                    fallback.textContent = '🍋 Baner Lemonida spod Biedry 🍋';
-                    parent.appendChild(fallback);
-                });
-            });
-        })();
-    </script>
 </body>
 </html>
