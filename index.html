@@ -5,137 +5,122 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lemoniada spod biedry 🍋 | Nowy Sącz</title>
 <meta name="description" content="Lemoniada spod biedry - osiedlowe stanowisko z lemoniadą przy Biedronce, Batalionów Chłopskich 18, Nowy Sącz. Mała 3 zł, duża 5 zł. Można BLIKIEM!">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍋</text></svg>">
 
 <style>
-/* ============ RESET / PODSTAWY ============ */
+/* ============ PODSTAWY ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  background:linear-gradient(180deg,#1b1205 0%,#251705 40%,#140d03 100%);
-  background-attachment:fixed;
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  background:#1b1205;
   color:#fff8e1;
   overflow-x:hidden;
   line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
 }
 img{display:block;max-width:100%;height:auto}
 .wrap{width:min(1100px,92vw);margin-inline:auto}
 section{padding:clamp(28px,5vw,55px) 0}
 
-/* ============ BANER GÓRNY (HERO) ============ */
+/* ============ BANER GÓRNY - PROSTA WERSJA BEZ LAGÓW ============ */
 .hero{
   position:relative;
   width:100%;
   overflow:hidden;
   border-bottom:4px solid #ffd400;
-  box-shadow:0 10px 40px rgba(0,0,0,.6);
 }
 .hero__img{
   width:100%;
   height:auto;
   display:block;
-  filter:saturate(1.25) contrast(1.05) sepia(.28) brightness(.92);
+  /* Lekki filtr żółty bez obciążania GPU */
+  filter:saturate(1.2) sepia(.3);
 }
-.hero__yellow{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,
-     rgba(255,214,0,.55) 0%,
-     rgba(255,180,0,.45) 55%,
-     rgba(255,140,0,.50) 100%);
-  mix-blend-mode:multiply;
-  pointer-events:none;
+/* Prosta żółta nakładka - bez mix-blend-mode */
+.hero__overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(255,180,0,.35);
 }
-.hero__scrim{
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,.72) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,0) 75%),
-    linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,.45) 100%);
-  pointer-events:none;
+/* Proste przyciemnienie pod tekst - bez mix-blend-mode */
+.hero__dark{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.45);
 }
 .hero__content{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
   text-align:center;
   padding:12px;
 }
 .hero h1{
-  font-size:clamp(1.9rem,7.2vw,5.2rem);
+  font-size:clamp(1.8rem,6.5vw,4.5rem);
   font-weight:900;
   letter-spacing:.5px;
-  line-height:1.05;
+  line-height:1.1;
   color:#fff;
-  text-shadow:
-     0 0 2px #000,
-     2px 2px 0 #7a4a00,
-     0 4px 18px rgba(0,0,0,.95),
-     0 0 45px rgba(255,196,0,.65);
+  text-shadow:3px 3px 0 #000, 0 0 20px rgba(0,0,0,.8);
 }
 .hero__sub{
   margin-top:.6em;
-  font-size:clamp(.75rem,2.4vw,1.3rem);
+  font-size:clamp(.75rem,2.4vw,1.2rem);
   font-weight:700;
   color:#ffe680;
-  text-shadow:0 2px 10px rgba(0,0,0,.95);
+  text-shadow:0 2px 8px rgba(0,0,0,.9);
   letter-spacing:2px;
   text-transform:uppercase;
 }
 
-/* ============ NAPIS Z EFEKTEM OGNIA (lekki, nie zacina) ============ */
+/* ============ NAPIS Z EFEKTEM OGNIA - STATYCZNY ============ */
 .fire-box{
   text-align:center;
   padding:clamp(18px,4vw,34px) clamp(14px,4vw,34px);
-  background:rgba(0,0,0,.55);
+  background:#1a0f05;
   border:2px solid rgba(255,150,0,.45);
   border-radius:20px;
-  box-shadow:0 0 40px rgba(255,110,0,.25) inset, 0 10px 30px rgba(0,0,0,.5);
 }
 .fire-text{
-  font-size:clamp(1.15rem,3.6vw,2.3rem);
+  font-size:clamp(1.15rem,3.6vw,2.2rem);
   font-weight:900;
   line-height:1.4;
   letter-spacing:.3px;
-  /* Statyczny gradient ognia + intensywne cienie = wyraźny efekt bez lagów */
+  /* Gradient ognia */
   background:linear-gradient(0deg,
-      #ff2a00 0%, #ff6a00 22%, #ff9d00 42%,
-      #ffcf1a 62%, #ffe97a 80%, #fffbe0 100%);
+      #ff2a00 0%, #ff6a00 25%, #ff9d00 45%,
+      #ffcf1a 65%, #ffe97a 82%, #fffbe0 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
   -webkit-text-fill-color:transparent;
-  text-shadow:
-    0 0 30px rgba(255,120,0,.7),
-    0 0 60px rgba(255,80,0,.4);
-  filter:drop-shadow(0 0 8px rgba(255,100,0,.8));
+  /* Wyraźny cień dla czytelności */
+  filter:drop-shadow(0 2px 4px rgba(255,100,0,.6));
 }
 .flames{
   font-size:clamp(1.2rem,3.5vw,2rem);
   letter-spacing:.3em;
   margin-bottom:.35em;
-  opacity:.9;
 }
 
-/* ============ KARTY / INFO ============ */
+/* ============ KARTY ============ */
 .card{
-  background:linear-gradient(160deg,rgba(255,214,0,.12),rgba(255,255,255,.05));
-  border:2px solid rgba(255,214,0,.35);
-  border-radius:22px;
-  padding:clamp(20px,4vw,36px);
-  box-shadow:0 14px 40px rgba(0,0,0,.45);
+  background:#2a1a08;
+  border:2px solid rgba(255,214,0,.4);
+  border-radius:20px;
+  padding:clamp(20px,4vw,32px);
   text-align:center;
 }
 h2{
-  font-size:clamp(1.4rem,4.6vw,2.4rem);
+  font-size:clamp(1.4rem,4.5vw,2.2rem);
   font-weight:900;
   color:#ffd400;
-  text-shadow:0 3px 12px rgba(0,0,0,.7);
   margin-bottom:.5em;
 }
 .addr{
-  font-size:clamp(1rem,2.9vw,1.35rem);
+  font-size:clamp(1rem,2.9vw,1.3rem);
   font-weight:700;
   color:#fff;
 }
@@ -146,130 +131,106 @@ h2{
   display:inline-block;
   margin-top:18px;
   padding:15px 30px;
-  font-size:clamp(1rem,2.8vw,1.25rem);
+  font-size:clamp(1rem,2.8vw,1.2rem);
   font-weight:900;
   text-decoration:none;
   color:#231400;
-  background:linear-gradient(180deg,#ffe95c 0%,#ffc400 55%,#ff9f00 100%);
+  background:#ffc400;
   border-radius:999px;
   border:3px solid #fff3b0;
-  box-shadow:0 8px 0 #b06f00, 0 14px 28px rgba(0,0,0,.5);
-  transition:transform .12s ease, box-shadow .12s ease, filter .2s ease;
-  -webkit-tap-highlight-color:transparent;
+  box-shadow:0 6px 0 #b06f00;
+  transition:transform .15s;
   touch-action:manipulation;
 }
-.btn:hover{filter:brightness(1.08)}
-.btn:active{transform:translateY(6px);box-shadow:0 2px 0 #b06f00,0 6px 14px rgba(0,0,0,.5)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b06f00}
 
 /* ============ CENNIK ============ */
 .prices{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:18px;
-  margin-top:22px;
+  gap:16px;
+  margin-top:20px;
 }
 .price{
-  background:rgba(0,0,0,.45);
+  background:#1a0f05;
   border:2px dashed rgba(255,214,0,.6);
-  border-radius:20px;
-  padding:22px 14px;
+  border-radius:18px;
+  padding:20px 14px;
 }
-.price .emo{font-size:clamp(2.4rem,8vw,3.5rem);line-height:1;display:block}
-.price .name{font-size:clamp(1rem,3vw,1.3rem);font-weight:700;margin:.35em 0 .15em}
+.price .emo{font-size:clamp(2.2rem,7vw,3.2rem);line-height:1;display:block}
+.price .name{font-size:clamp(1rem,3vw,1.25rem);font-weight:700;margin:.3em 0 .15em}
 .price .cost{
-  font-size:clamp(1.6rem,5vw,2.4rem);
+  font-size:clamp(1.5rem,4.5vw,2.2rem);
   font-weight:900;
   color:#ffd400;
-  text-shadow:0 3px 10px rgba(0,0,0,.7);
 }
 
-/* ============ MOŻNA BLIKIEM (lekka animacja) ============ */
+/* ============ MOŻNA BLIKIEM - PROSTE ============ */
 .blik-wrap{text-align:center}
 .blik{
   display:inline-block;
-  font-size:clamp(1.4rem,5.5vw,3rem);
+  font-size:clamp(1.4rem,5vw,2.8rem);
   font-weight:900;
   padding:.35em .9em;
   border-radius:999px;
   color:#fff;
-  background:linear-gradient(120deg,#0b1a5e,#1b3fbf,#00c2ff,#1b3fbf,#0b1a5e);
-  background-size:300% 100%;
+  background:#1e3ab0;
   border:3px solid #ffffff;
-  box-shadow:0 8px 24px rgba(0,60,255,.4);
-  text-shadow:0 3px 10px rgba(0,0,0,.6);
-  animation:shimmer 4s linear infinite;
-  /* Tylko delikatne kołysanie - mniej obciążające */
-  transform-origin:center center;
-}
-@keyframes shimmer{
-  0%{background-position:0% 50%}
-  100%{background-position:300% 50%}
+  text-shadow:0 2px 6px rgba(0,0,0,.5);
 }
 
-/* ============ BANER DOLNY (powiększony, boki ucięte) ============ */
+/* ============ BANER DOLNY ============ */
 .banner2{
   position:relative;
   width:100%;
   overflow:hidden;
   border-block:4px solid #ffd400;
-  box-shadow:0 0 40px rgba(0,0,0,.6);
   background:#120c02;
 }
 .banner2 img{
   width:150%;
   max-width:none;
   margin-left:-25%;
-  filter:saturate(1.2) sepia(.2) brightness(.95);
-}
-.banner2__glow{
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,200,0,.25),rgba(0,0,0,.25));
-  mix-blend-mode:overlay;pointer-events:none;
+  filter:saturate(1.2) sepia(.2);
 }
 @media(min-width:900px){
   .banner2 img{width:135%;margin-left:-17.5%}
 }
 
-/* ============ ZEGARY / STOPKA ============ */
+/* ============ STOPKA ============ */
 footer{
   margin-top:20px;
-  padding:34px 0 44px;
-  background:rgba(0,0,0,.55);
+  padding:30px 0 40px;
+  background:#0d0802;
   border-top:3px solid rgba(255,214,0,.5);
   text-align:center;
 }
 .clocks{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:16px;
-  margin-bottom:24px;
+  gap:14px;
+  margin-bottom:22px;
 }
 .clock{
   background:rgba(255,214,0,.08);
   border:2px solid rgba(255,214,0,.35);
-  border-radius:18px;
-  padding:16px 12px;
+  border-radius:16px;
+  padding:14px 10px;
 }
 .clock h3{font-size:1rem;letter-spacing:1.5px;text-transform:uppercase;color:#ffd400;font-weight:800}
 .clock .time{
   font-family:"Courier New",monospace;
-  font-size:clamp(1.8rem,6vw,2.6rem);
+  font-size:clamp(1.7rem,5.5vw,2.4rem);
   font-weight:900;
   color:#fff;
-  text-shadow:0 0 16px rgba(255,190,0,.6);
   letter-spacing:2px;
 }
-.clock .date{font-size:.9rem;color:#ffe9a8}
+.clock .date{font-size:.85rem;color:#ffe9a8}
 .sign{font-size:.95rem;color:#ffe9a8}
 .sign strong{color:#ffd400}
 .tiny{font-size:.8rem;opacity:.7;margin-top:8px}
 
-/* ============ OPTYMALIZACJE DLA MOBILNYCH ============ */
-@media (max-width:768px){
-  /* Na słabszych telefonach wyłącz mniej istotne animacje */
-  .blik{animation:none}
-  .flames{animation:none}
-}
+/* ============ WYŁĄCZ ANIMACJE DLA SŁABSZYCH TELEFONÓW ============ */
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important;transition:none !important}
 }
@@ -278,28 +239,28 @@ footer{
 
 <body>
 
-<!-- ========== 1. BANER Z NAPISEM ========== -->
+<!-- BANER GÓRNY -->
 <header class="hero">
   <img class="hero__img" src="baner_2048x916px.jpg" alt="Baner - Lemoniada spod biedry">
-  <div class="hero__yellow"></div>
-  <div class="hero__scrim"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__dark"></div>
   <div class="hero__content">
-    <h1><span>🍋</span> Lemoniada spod biedry <span>🍋</span></h1>
+    <h1>🍋 Lemoniada spod biedry 🍋</h1>
     <div class="hero__sub">Nowy Sącz &bull; osiedlowy klasyk</div>
   </div>
 </header>
 
-<!-- ========== 2. NAPIS Z EFEKTEM OGNIA ========== -->
+<!-- NAPIS OGNIOWY -->
 <section>
   <div class="wrap">
     <div class="fire-box">
-      <div class="flames" aria-hidden="true">🔥🔥🔥🔥🔥</div>
+      <div class="flames">🔥🔥🔥🔥🔥</div>
       <p class="fire-text">Zapraszamy pod osiedlową biedrę, znajduje się tam gorejące stanowisko z lemoniadą prowadzone przez gorących chłopaków</p>
     </div>
   </div>
 </section>
 
-<!-- ========== 3. LOKALIZACJA + MAPA ========== -->
+<!-- LOKALIZACJA -->
 <section>
   <div class="wrap">
     <div class="card">
@@ -316,7 +277,7 @@ footer{
   </div>
 </section>
 
-<!-- ========== 4. CENNIK ========== -->
+<!-- CENNIK -->
 <section>
   <div class="wrap">
     <div class="card">
@@ -337,20 +298,19 @@ footer{
   </div>
 </section>
 
-<!-- ========== 5. MOŻNA BLIKIEM ========== -->
+<!-- BLIK -->
 <section>
   <div class="wrap blik-wrap">
     <div class="blik">💸 MOŻNA BLIKIEM 💸</div>
   </div>
 </section>
 
-<!-- ========== 6. BANER POWIĘKSZONY (boki ucięte) ========== -->
+<!-- BANER DOLNY -->
 <div class="banner2">
   <img src="baner_2048x916px.jpg" alt="Lemoniada spod biedry - baner">
-  <div class="banner2__glow"></div>
 </div>
 
-<!-- ========== 7. STOPKA + ZEGARY ========== -->
+<!-- STOPKA -->
 <footer>
   <div class="wrap">
     <div class="clocks">
@@ -374,15 +334,15 @@ footer{
 
 <script>
 (function(){
-  var STREFA = 'Europe/Warsaw';
+  var strefa = 'Europe/Warsaw';
   var fmtCzas = new Intl.DateTimeFormat('pl-PL', {
-    timeZone: STREFA, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
+    timeZone: strefa, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
   });
   var fmtData = new Intl.DateTimeFormat('pl-PL', {
-    timeZone: STREFA, weekday:'long', day:'2-digit', month:'long', year:'numeric'
+    timeZone: strefa, weekday:'long', day:'2-digit', month:'long', year:'numeric'
   });
 
-  function tick(){
+  function odswiez(){
     var teraz = new Date();
     document.getElementById('czasPolska').textContent = fmtCzas.format(teraz);
     document.getElementById('dataPolska').textContent = fmtData.format(teraz);
@@ -390,8 +350,8 @@ footer{
     document.getElementById('dataCiechocinek').textContent = fmtData.format(teraz);
   }
 
-  tick();
-  setInterval(tick, 1000);
+  odswiez();
+  setInterval(odswiez, 1000);
 })();
 </script>
 
