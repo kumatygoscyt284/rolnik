@@ -2,316 +2,727 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-
-    <!-- Meta opis strony -->
-    <meta name="description" content="Stoisko Filipka pod Biedrą">
-
-    <!-- Open Graph – opis przy linku -->
-    <meta property="og:title" content="Stoisko Filipka pod Biedrą">
-    <meta property="og:description" content="Lemoniada pod biedronką uhh">
-    <meta property="og:url" content="https://kumatygoscyt284.github.io/rolnik/">
-
-    <!-- Miniaturka linku (zmień jeśli chcesz inną) -->
-    <meta property="og:image" content="https://kumatygoscyt284.github.io/rolnik/foty/miniaturka.jpg">
-    <meta property="og:type" content="website">
-
-    <title>Stoisko Filipka pod Biedrą</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lemoniada spod Biedry 🍋</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍋</text></svg>">
     <style>
-        /* tu był Twój CSS */
-    </style>
-</head>
+        :root {
+            --yellow-overlay: rgba(255, 200, 0, 0.38);
+            --fire-dark-bg: #1a0a00;
+            --warm-bg: #fff9e6;
+            --card-bg: #ffffff;
+            --text-dark: #2d1f00;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.12);
+        }
 
-        /* ===== RESET I BAZA ===== */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: #1a1a1a; /* ciemne tło dla kontrastu */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--warm-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            min-height: 100vh;
-            padding: 20px 12px 40px;
-            color: white;
+            overflow-x: hidden;
         }
 
-        /* ===== KONTENER GŁÓWNY – RESPONSYWNOŚĆ ===== */
-        .container {
-            max-width: 980px;
+        .page-wrapper {
             width: 100%;
-            background: rgba(30, 30, 30, 0.7);
-            backdrop-filter: blur(2px);
-            border-radius: 32px;
-            padding: 25px 20px 35px;
-            box-shadow: 0 25px 40px rgba(0,0,0,0.8);
-            border: 1px solid rgba(255, 215, 0, 0.2);
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        /* ===== BANER ZE ZDJĘCIEM I FILTREM ===== */
-        .banner {
+        /* ========== BANNER SECTION ========== */
+        .banner-section {
             position: relative;
             width: 100%;
-            border-radius: 24px;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
-            border: 2px solid #ffb300;
-            aspect-ratio: 2048 / 916; /* optymalne proporcje */
-            background: #000; /* tło zapasowe */
+            background: #000;
+            border-bottom: 4px solid #ff9800;
         }
 
-        /* obraz z żółtym filtrem i lekkim rozjaśnieniem dla wyrazistości */
-        .banner img {
+        .banner-section img {
             display: block;
             width: 100%;
-            height: 100%;
+            height: auto;
             object-fit: cover;
-            filter: sepia(1) saturate(3.5) hue-rotate(-15deg) brightness(1.1) contrast(1.1);
-            /* żółty filtr: sepia + nasycenie + odcień żółci */
-            transition: none; /* brak animacji = zero lagów */
-            will-change: auto;
+            pointer-events: none;
+            user-select: none;
         }
 
-        /* nakładka wzmacniająca żółcień i spójność */
-        .banner::after {
-            content: '';
+        .banner-section .yellow-filter {
             position: absolute;
-            inset: 0;
-            background: rgba(255, 200, 0, 0.25);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--yellow-overlay);
+            pointer-events: none;
+            z-index: 2;
             mix-blend-mode: multiply;
+        }
+
+        .banner-section .banner-overlay-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 3;
+            text-align: center;
+            width: 90%;
             pointer-events: none;
         }
 
-        /* ===== TEKST NA BANERZE (GŁÓWNY NAPIS) ===== */
-        .banner-text {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 10px;
-            z-index: 5;
-        }
-
-        .banner-text h1 {
-            font-size: clamp(1.8rem, 6vw, 4.8rem);
+        .banner-overlay-text h1 {
+            font-size: clamp(2rem, 5vw, 4.5rem);
             font-weight: 900;
+            color: #ffffff;
+            text-shadow:
+                0 0 10px rgba(0, 0, 0, 0.9),
+                0 0 30px rgba(0, 0, 0, 0.8),
+                0 0 60px rgba(0, 0, 0, 0.7),
+                0 4px 8px rgba(0, 0, 0, 0.9),
+                0 8px 16px rgba(0, 0, 0, 0.8);
+            letter-spacing: 1px;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            text-shadow: 3px 3px 0 rgba(0,0,0,0.7), 0 0 15px rgba(255,215,0,0.7);
-            color: #fff;
-            background: rgba(0,0,0,0.35);
-            padding: 0.1em 0.6em;
-            border-radius: 50px;
-            backdrop-filter: blur(2px);
-            margin-bottom: 0.2em;
-            line-height: 1.1;
-            border: 2px solid rgba(255, 220, 0, 0.8);
-            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            line-height: 1.2;
         }
 
-        /* ===== NAPIS POD BANEREM Z EFEKTEM OGNIA ===== */
-        .fire-text {
+        /* ========== FIRE TEXT SECTION ========== */
+        .fire-section {
+            width: 100%;
+            background: var(--fire-dark-bg);
+            padding: 3rem 1.5rem;
             text-align: center;
-            margin: 25px 0 30px;
-            padding: 10px 10px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #ff5722;
         }
 
-        .fire-text p {
-            font-size: clamp(1.1rem, 3vw, 1.8rem);
-            font-weight: 700;
-            line-height: 1.45;
-            max-width: 850px;
+        .fire-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(80, 20, 0, 0.45) 0%, rgba(0, 0, 0, 0.85) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .fire-text {
+            position: relative;
+            z-index: 2;
+            font-size: clamp(1.3rem, 3vw, 2.4rem);
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+            max-width: 900px;
             margin: 0 auto;
-            color: #fff;
-            /* efekt ognia – wyraźny, wyrazisty i płynny */
-            background: linear-gradient(180deg, #ffd966 10%, #ff9f1a 45%, #ff4d00 80%, #cc3300 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 8px rgba(255, 80, 0, 0.5), 0 0 18px rgba(255, 140, 0, 0.4);
-            /* dodatkowo podświetlenie krawędzi */
-            filter: drop-shadow(0 0 6px rgba(255, 94, 0, 0.6));
-            letter-spacing: 0.02em;
-            /* drobna animacja ognia – ale wydajna, tylko shimmer, nie powoduje lagów */
-            animation: fireFlicker 2.8s infinite alternate;
-            background-size: 100% 100%;
-            background-repeat: no-repeat;
-            will-change: background-position, text-shadow;
-            /* czcionka bardzo czytelna */
-            font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+            animation: fireFlicker 1.8s ease-in-out infinite alternate;
+            will-change: text-shadow;
         }
 
-        /* drobna animacja aby dodać "życia" ogniowi – ale zostawiamy subtelną i wysoce wydajną */
         @keyframes fireFlicker {
             0% {
-                text-shadow: 0 0 5px rgba(255, 170, 0, 0.7), 0 0 15px rgba(255, 80, 0, 0.5);
-                filter: drop-shadow(0 0 4px rgba(255, 100, 0, 0.7));
+                text-shadow:
+                    0 0 2px #fff,
+                    0 0 6px #ffe082,
+                    0 0 12px #ffb300,
+                    0 0 18px #ff6d00,
+                    0 0 26px #ff3d00,
+                    0 0 34px #d50000,
+                    0 0 42px #b71c1c,
+                    0 0 50px #880e4f;
+            }
+            25% {
+                text-shadow:
+                    0 0 3px #fff,
+                    0 0 8px #ffe082,
+                    0 0 14px #ffb300,
+                    0 0 22px #ff6d00,
+                    0 0 30px #ff3d00,
+                    0 0 38px #d50000,
+                    0 0 46px #b71c1c,
+                    0 0 54px #880e4f,
+                    0 0 60px #4a0024;
+            }
+            50% {
+                text-shadow:
+                    0 0 2px #fff,
+                    0 0 7px #ffe082,
+                    0 0 13px #ffb300,
+                    0 0 20px #ff6d00,
+                    0 0 28px #ff3d00,
+                    0 0 36px #d50000,
+                    0 0 44px #b71c1c,
+                    0 0 52px #880e4f;
+            }
+            75% {
+                text-shadow:
+                    0 0 3px #fff,
+                    0 0 9px #ffe082,
+                    0 0 15px #ffb300,
+                    0 0 23px #ff6d00,
+                    0 0 32px #ff3d00,
+                    0 0 40px #d50000,
+                    0 0 48px #b71c1c,
+                    0 0 56px #880e4f,
+                    0 0 62px #4a0024;
             }
             100% {
-                text-shadow: 0 0 14px rgba(255, 200, 0, 0.8), 0 0 30px rgba(255, 60, 0, 0.6);
-                filter: drop-shadow(0 0 10px rgba(255, 120, 0, 0.8));
+                text-shadow:
+                    0 0 2px #fff,
+                    0 0 6px #ffe082,
+                    0 0 12px #ffb300,
+                    0 0 18px #ff6d00,
+                    0 0 26px #ff3d00,
+                    0 0 34px #d50000,
+                    0 0 42px #b71c1c,
+                    0 0 50px #880e4f;
             }
         }
 
-        /* ===== PRZYCISK MAPY ===== */
-        .map-button-wrapper {
-            margin: 20px 0 20px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .map-button {
-            display: inline-block;
-            background: linear-gradient(145deg, #f7b733, #fc4a1a);
-            color: white;
-            font-size: clamp(1.2rem, 4vw, 1.7rem);
-            font-weight: 800;
-            text-transform: uppercase;
-            padding: 16px 40px;
-            border-radius: 60px;
-            text-decoration: none;
-            letter-spacing: 2px;
-            border: 2px solid #ffd966;
-            box-shadow: 0 8px 0 #8b3a00, 0 12px 25px rgba(0,0,0,0.5);
-            transition: transform 0.08s ease, box-shadow 0.08s ease;
-            will-change: transform;
-            text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        /* ========== PRICES SECTION ========== */
+        .prices-section {
+            width: 100%;
+            padding: 2.5rem 1.5rem;
             text-align: center;
-            max-width: 90%;
-            margin: 0 auto;
+            background: var(--warm-bg);
         }
 
-        .map-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 #8b3a00, 0 15px 30px rgba(0,0,0,0.6);
-        }
-
-        .map-button:active {
-            transform: translateY(4px);
-            box-shadow: 0 3px 0 #8b3a00, 0 8px 15px rgba(0,0,0,0.4);
-        }
-
-        /* ===== ADRES ===== */
-        .address-info {
-            margin: 20px 0 5px;
-            text-align: center;
-            background: rgba(255, 200, 0, 0.08);
-            padding: 12px 16px;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 215, 0, 0.4);
-            backdrop-filter: blur(2px);
-            font-size: clamp(0.95rem, 3vw, 1.3rem);
-        }
-
-        .address-info span {
+        .prices-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
             font-weight: 700;
-            color: #ffe484;
-            background: rgba(0,0,0,0.25);
-            padding: 4px 14px;
-            border-radius: 30px;
-            display: inline-block;
-            margin-bottom: 4px;
-            border: 1px solid rgba(255, 255, 200, 0.5);
-        }
-
-        .address-info .address {
-            color: white;
-            font-weight: 600;
-            background: rgba(0,0,0,0.3);
-            padding: 5px 12px;
-            border-radius: 40px;
-            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: #e65100;
             letter-spacing: 0.5px;
         }
 
-        .address-info .small-note {
+        .prices-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem 2.5rem;
+            box-shadow: var(--shadow-soft);
+            border: 3px solid #ffcc02;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex: 1 1 220px;
+            max-width: 320px;
+        }
+
+        .price-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .price-card .price-emoji {
+            font-size: 3.5rem;
             display: block;
-            color: #ffd27d;
-            font-size: 0.8em;
-            margin-top: 5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-card .price-amount {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #d84315;
+            letter-spacing: -0.5px;
+        }
+
+        .price-card .price-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #5d4037;
+            margin-top: 0.3rem;
+        }
+
+        .price-card .price-currency {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #8d6e63;
+        }
+
+        /* ========== BLIK TEXT ========== */
+        .blik-section {
+            width: 100%;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            background: #fff3cd;
+            border-top: 3px dashed #ff9800;
+            border-bottom: 3px dashed #ff9800;
+        }
+
+        .blik-dancing {
+            display: inline-block;
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+            font-weight: 900;
+            color: #e65100;
+            letter-spacing: 1px;
+            animation: blikBounce 0.9s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes blikBounce {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            20% {
+                transform: translateY(-18px) rotate(-4deg) scale(1.05);
+            }
+            40% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            60% {
+                transform: translateY(-12px) rotate(4deg) scale(1.03);
+            }
+            80% {
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+        }
+
+        .blik-emoji {
+            font-size: 2.5rem;
+            display: inline-block;
+            animation: blikEmojiWiggle 0.9s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes blikEmojiWiggle {
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-12deg);
+            }
+            75% {
+                transform: rotate(12deg);
+            }
+        }
+
+        /* ========== ZOOMED BANNER ========== */
+        .zoomed-banner-section {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background: #000;
+            border-bottom: 4px solid #ff9800;
+        }
+
+        .zoomed-banner-section .zoomed-banner-container {
+            width: 100%;
+            height: clamp(300px, 40vw, 500px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .zoomed-banner-section img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1.45);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            user-select: none;
+            transform-origin: center center;
+        }
+
+        /* ========== KAROLEK SECTION ========== */
+        .karolek-section {
+            width: 100%;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            background: var(--warm-bg);
+        }
+
+        .karolek-title {
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            font-weight: 700;
+            color: #4e342e;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-map {
+            background: linear-gradient(135deg, #ff6d00, #d50000);
+            color: #fff;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            padding: 1.2rem 2.5rem;
+            margin: 0.5rem;
+            box-shadow: 0 6px 25px rgba(213, 0, 0, 0.4);
+        }
+
+        .btn-map:hover {
+            background: linear-gradient(135deg, #ff9100, #e53935);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(213, 0, 0, 0.5);
+        }
+
+        .btn-karolek {
+            background: linear-gradient(135deg, #7c4dff, #2962ff);
+            color: #fff;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            padding: 1.2rem 2.5rem;
+            margin: 0.5rem;
+            box-shadow: 0 6px 25px rgba(41, 98, 255, 0.4);
+        }
+
+        .btn-karolek:hover {
+            background: linear-gradient(135deg, #9c6bff, #448aff);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 35px rgba(41, 98, 255, 0.5);
+        }
+
+        .map-info {
+            font-size: 1.1rem;
+            color: #5d4037;
+            margin-top: 0.8rem;
             font-weight: 500;
         }
 
-        /* ===== DROBNE USPRAWNIENIA RWD ===== */
-        @media (max-width: 600px) {
-            .container {
-                padding: 15px 10px 25px;
-                border-radius: 24px;
-            }
-            .banner-text h1 {
-                font-size: 1.7rem;
-                letter-spacing: 1px;
-            }
-            .fire-text p {
-                font-size: 1rem;
-            }
-            .map-button {
-                padding: 14px 20px;
-                font-size: 1rem;
-                width: 100%;
-                max-width: 280px;
-            }
+        .map-info .address {
+            font-weight: 700;
+            color: #bf360c;
         }
 
-        @media (max-width: 380px) {
-            .banner-text h1 {
-                font-size: 1.3rem;
-                border-width: 1px;
+        /* ========== FOOTER ========== */
+        .footer {
+            width: 100%;
+            background: #1a0a00;
+            color: #ffcc80;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border-top: 4px solid #ff9800;
+        }
+
+        .footer-date {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 600;
+            color: #ffe0b2;
+            margin-bottom: 1.5rem;
+        }
+
+        .clocks-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .clock-box {
+            background: rgba(255, 152, 0, 0.1);
+            border: 2px solid rgba(255, 152, 0, 0.4);
+            border-radius: 16px;
+            padding: 1.2rem 1.8rem;
+            min-width: 200px;
+            flex: 1 1 200px;
+        }
+
+        .clock-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffb74d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .clock-time {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            color: #fff8e1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 152, 0, 0.5);
+        }
+
+        .clock-date {
+            font-size: 0.9rem;
+            color: #ffcc80;
+            margin-top: 0.3rem;
+            opacity: 0.8;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .banner-overlay-text h1 {
+                font-size: clamp(1.5rem, 5.5vw, 2.8rem);
             }
-            .address-info span, .address-info .address {
+
+            .fire-text {
+                font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+                line-height: 1.6;
+            }
+
+            .prices-container {
+                gap: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .price-card {
+                width: 90%;
+                max-width: 300px;
+                padding: 1.5rem 1.8rem;
+            }
+
+            .price-card .price-emoji {
+                font-size: 2.8rem;
+            }
+
+            .price-card .price-amount {
+                font-size: 2rem;
+            }
+
+            .zoomed-banner-section .zoomed-banner-container {
+                height: 280px;
+            }
+
+            .btn {
+                padding: 0.9rem 1.6rem;
+                font-size: 1rem;
+                width: 90%;
+                max-width: 350px;
                 display: block;
-                width: 100%;
-                margin-top: 5px;
+                margin: 0.8rem auto;
+            }
+
+            .clocks-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .clock-box {
+                width: 90%;
+                max-width: 280px;
+                min-width: unset;
             }
         }
 
-        /* drobna korekta wyświetlania na bardzo małych ekranach */
-        .clearfix {
-            clear: both;
+        @media (max-width: 480px) {
+            .banner-overlay-text h1 {
+                font-size: clamp(1.2rem, 5vw, 2rem);
+            }
+
+            .fire-text {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            .zoomed-banner-section .zoomed-banner-container {
+                height: 220px;
+            }
+
+            .blik-dancing {
+                font-size: 1.4rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <!-- ===== BANER ===== -->
-        <div class="banner">
-            <!-- UWAGA: plik baner_2048x916px.jpg musi znajdować się w głównym folderze Github obok tego index.html -->
-            <img src="baner_2048x916px.jpg" alt="Baner stoiska" width="2048" height="916" fetchpriority="high">
-            <div class="banner-text">
-                <h1>Stoisko Filipka<br>pod Biedrą</h1>
+    <div class="page-wrapper">
+        <!-- ============ BANNER SECTION ============ -->
+        <section class="banner-section">
+            <img src="banner_2048x916px.jpg" alt="Baner Lemonida spod Biedry" loading="lazy">
+            <div class="yellow-filter"></div>
+            <div class="banner-overlay-text">
+                <h1>🍋 Lemoniada spod Biedry 🍋</h1>
             </div>
-        </div>
+        </section>
 
-        <!-- ===== NAPIS OGNIOWY (POD BANEREM) ===== -->
-        <div class="fire-text">
-            <p>zapraszamy pod osiedlową biedre, znajduje się tam gorejące stanowisko z lemoniadą prowadzone przez gorących chłopaków</p>
-        </div>
+        <!-- ============ FIRE TEXT SECTION ============ -->
+        <section class="fire-section">
+            <p class="fire-text">
+                🔥 Zapraszamy pod osiedlową Biedrę! 🔥<br>
+                Znajduje się tam <strong>GOREJĄCE STANOWISKO</strong> z lemoniadą,<br>
+                prowadzone przez <strong>GORĄCYCH CHŁOPAKÓW</strong> 😎🔥
+            </p>
+        </section>
 
-        <!-- ===== PRZYCISK MAPY ===== -->
-        <div class="map-button-wrapper">
-            <a href="https://maps.app.goo.gl/HkCoRXABcj8sBdSE6" target="_blank" rel="noopener noreferrer" class="map-button">
-                📍 wyświetl miejsce na mapie
+        <!-- ============ PRICES SECTION ============ -->
+        <section class="prices-section">
+            <h2 class="prices-title">📋 Cennik Lemoniady 📋</h2>
+            <div class="prices-container">
+                <div class="price-card">
+                    <span class="price-emoji">🥤</span>
+                    <div class="price-amount">3 zł</div>
+                    <div class="price-label">Mała Lemoniada</div>
+                    <span class="price-currency">(mały rozmiar)</span>
+                </div>
+                <div class="price-card">
+                    <span class="price-emoji">🍹</span>
+                    <div class="price-amount">5 zł</div>
+                    <div class="price-label">Duża Lemoniada</div>
+                    <span class="price-currency">(duży rozmiar)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ BLIK SECTION ============ -->
+        <section class="blik-section">
+            <span class="blik-dancing">
+                💳 MOŻNA BLIKIEM! 💙
+            </span>
+            <span class="blik-emoji">✨</span>
+        </section>
+
+        <!-- ============ ZOOMED BANNER ============ -->
+        <section class="zoomed-banner-section">
+            <div class="zoomed-banner-container">
+                <img src="banner_2048x916px.jpg" alt="Baner przybliżony" loading="lazy">
+            </div>
+        </section>
+
+        <!-- ============ KAROLEK SECTION ============ -->
+        <section class="karolek-section">
+            <h2 class="karolek-title">👋 Zapraszamy na stronę Karolka!</h2>
+            <a href="https://karolek.mobirisesite.com" target="_blank" rel="noopener noreferrer" class="btn btn-karolek">
+                🔗 Przejdź na stronę Karolka
             </a>
-        </div>
+            <p class="map-info" style="margin-top: 2rem;">
+                📍 <strong>Znajdziesz nas pod Biedronką</strong><br>
+                <span class="address">Batalionów Chłopskich 18, Nowy Sącz</span>
+            </p>
+            <a href="https://maps.app.goo.gl/HkCoRXABcj8sBdSE6" target="_blank" rel="noopener noreferrer" class="btn btn-map">
+                🗺️ Wyświetl miejsce na mapie
+            </a>
+        </section>
 
-        <!-- ===== INFORMACJA O ADRESIE ===== -->
-        <div class="address-info">
-            <span>📍 pod biedronką</span>
-            <div class="address">Adres: Batalionów Chłopskich 18, Nowy Sącz</div>
-            <div class="small-note">🔥 Stoisko Filipka – zapraszamy! 🔥</div>
-        </div>
+        <!-- ============ FOOTER ============ -->
+        <footer class="footer">
+            <div class="footer-date">
+                📅 Strona stworzona 14.08.2026
+            </div>
+            <div class="clocks-container">
+                <div class="clock-box">
+                    <div class="clock-label">🇵🇱 Czas w Polsce</div>
+                    <div class="clock-time" id="clock-poland">--:--:--</div>
+                    <div class="clock-date" id="date-poland">--</div>
+                </div>
+                <div class="clock-box">
+                    <div class="clock-label">🏖️ Czas w Ciechocinku</div>
+                    <div class="clock-time" id="clock-ciechocinek">--:--:--</div>
+                    <div class="clock-date" id="date-ciechocinek">--</div>
+                </div>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; color: #ff8f00; opacity: 0.7;">
+                🍋 Lemoniada spod Biedry &mdash; orzeźwienie jakiego potrzebujesz! 🍋
+            </p>
+        </footer>
     </div>
 
-    <!-- Dodatkowy komentarz: Przygotowano zgodnie z wymaganiami: baner z żółtym filtrem, efekt ognia, responsywność, link mapy. 
-         Plik baner_2048x916px.jpg musi być w tym samym folderze co index.html na Github pages. -->
+    <script>
+        (function() {
+            function updateClocks() {
+                const now = new Date();
+
+                // Opcje dla czasu w Polsce (Europe/Warsaw)
+                const polandTime = new Intl.DateTimeFormat('pl-PL', {
+                    timeZone: 'Europe/Warsaw',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).format(now);
+
+                const polandDate = new Intl.DateTimeFormat('pl-PL', {
+                    timeZone: 'Europe/Warsaw',
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(now);
+
+                // Ciechocinek jest w Polsce, więc ta sama strefa czasowa
+                const ciechocinekTime = new Intl.DateTimeFormat('pl-PL', {
+                    timeZone: 'Europe/Warsaw',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                }).format(now);
+
+                const ciechocinekDate = new Intl.DateTimeFormat('pl-PL', {
+                    timeZone: 'Europe/Warsaw',
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(now);
+
+                // Aktualizacja DOM
+                document.getElementById('clock-poland').textContent = polandTime;
+                document.getElementById('date-poland').textContent = polandDate;
+                document.getElementById('clock-ciechocinek').textContent = ciechocinekTime;
+                document.getElementById('date-ciechocinek').textContent = ciechocinekDate;
+            }
+
+            // Natychmiastowe wywołanie i aktualizacja co 100ms dla płynności
+            updateClocks();
+            setInterval(updateClocks, 100);
+
+            // Obsługa błędu ładowania obrazu
+            document.querySelectorAll('img').forEach(img => {
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const parent = this.parentElement;
+                    const fallback = document.createElement('div');
+                    fallback.style.cssText =
+                        'width:100%;height:300px;background:linear-gradient(135deg,#ff9800,#ff5722);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;font-weight:bold;';
+                    fallback.textContent = '🍋 Baner Lemonida spod Biedry 🍋';
+                    parent.appendChild(fallback);
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
