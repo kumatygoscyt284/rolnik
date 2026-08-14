@@ -2,327 +2,298 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AgroŁącznik - Giełda Rolna</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Stoisko Filipka pod Biedrą</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; background-color: #f0f2f5; }
-        .ad-card { transition: all 0.3s ease; border-left: 5px solid transparent; }
-        .ad-card:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
-        .type-sprzedam { border-left-color: #2563eb; }
-        .type-kupie { border-left-color: #ea580c; }
-        #loader { border-top-color: #15803d; animation: spinner 1.5s linear infinite; }
-        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* ===== RESET I BAZA ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #1a1a1a; /* ciemne tło dla kontrastu */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 20px 12px 40px;
+            color: white;
+        }
+
+        /* ===== KONTENER GŁÓWNY – RESPONSYWNOŚĆ ===== */
+        .container {
+            max-width: 980px;
+            width: 100%;
+            background: rgba(30, 30, 30, 0.7);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 25px 20px 35px;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        /* ===== BANER ZE ZDJĘCIEM I FILTREM ===== */
+        .banner {
+            position: relative;
+            width: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            border: 2px solid #ffb300;
+            aspect-ratio: 2048 / 916; /* optymalne proporcje */
+            background: #000; /* tło zapasowe */
+        }
+
+        /* obraz z żółtym filtrem i lekkim rozjaśnieniem dla wyrazistości */
+        .banner img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(1) saturate(3.5) hue-rotate(-15deg) brightness(1.1) contrast(1.1);
+            /* żółty filtr: sepia + nasycenie + odcień żółci */
+            transition: none; /* brak animacji = zero lagów */
+            will-change: auto;
+        }
+
+        /* nakładka wzmacniająca żółcień i spójność */
+        .banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 200, 0, 0.25);
+            mix-blend-mode: multiply;
+            pointer-events: none;
+        }
+
+        /* ===== TEKST NA BANERZE (GŁÓWNY NAPIS) ===== */
+        .banner-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            z-index: 5;
+        }
+
+        .banner-text h1 {
+            font-size: clamp(1.8rem, 6vw, 4.8rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.7), 0 0 15px rgba(255,215,0,0.7);
+            color: #fff;
+            background: rgba(0,0,0,0.35);
+            padding: 0.1em 0.6em;
+            border-radius: 50px;
+            backdrop-filter: blur(2px);
+            margin-bottom: 0.2em;
+            line-height: 1.1;
+            border: 2px solid rgba(255, 220, 0, 0.8);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        /* ===== NAPIS POD BANEREM Z EFEKTEM OGNIA ===== */
+        .fire-text {
+            text-align: center;
+            margin: 25px 0 30px;
+            padding: 10px 10px;
+        }
+
+        .fire-text p {
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
+            font-weight: 700;
+            line-height: 1.45;
+            max-width: 850px;
+            margin: 0 auto;
+            color: #fff;
+            /* efekt ognia – wyraźny, wyrazisty i płynny */
+            background: linear-gradient(180deg, #ffd966 10%, #ff9f1a 45%, #ff4d00 80%, #cc3300 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 8px rgba(255, 80, 0, 0.5), 0 0 18px rgba(255, 140, 0, 0.4);
+            /* dodatkowo podświetlenie krawędzi */
+            filter: drop-shadow(0 0 6px rgba(255, 94, 0, 0.6));
+            letter-spacing: 0.02em;
+            /* drobna animacja ognia – ale wydajna, tylko shimmer, nie powoduje lagów */
+            animation: fireFlicker 2.8s infinite alternate;
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            will-change: background-position, text-shadow;
+            /* czcionka bardzo czytelna */
+            font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+        }
+
+        /* drobna animacja aby dodać "życia" ogniowi – ale zostawiamy subtelną i wysoce wydajną */
+        @keyframes fireFlicker {
+            0% {
+                text-shadow: 0 0 5px rgba(255, 170, 0, 0.7), 0 0 15px rgba(255, 80, 0, 0.5);
+                filter: drop-shadow(0 0 4px rgba(255, 100, 0, 0.7));
+            }
+            100% {
+                text-shadow: 0 0 14px rgba(255, 200, 0, 0.8), 0 0 30px rgba(255, 60, 0, 0.6);
+                filter: drop-shadow(0 0 10px rgba(255, 120, 0, 0.8));
+            }
+        }
+
+        /* ===== PRZYCISK MAPY ===== */
+        .map-button-wrapper {
+            margin: 20px 0 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .map-button {
+            display: inline-block;
+            background: linear-gradient(145deg, #f7b733, #fc4a1a);
+            color: white;
+            font-size: clamp(1.2rem, 4vw, 1.7rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 16px 40px;
+            border-radius: 60px;
+            text-decoration: none;
+            letter-spacing: 2px;
+            border: 2px solid #ffd966;
+            box-shadow: 0 8px 0 #8b3a00, 0 12px 25px rgba(0,0,0,0.5);
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            will-change: transform;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        .map-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #8b3a00, 0 15px 30px rgba(0,0,0,0.6);
+        }
+
+        .map-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 3px 0 #8b3a00, 0 8px 15px rgba(0,0,0,0.4);
+        }
+
+        /* ===== ADRES ===== */
+        .address-info {
+            margin: 20px 0 5px;
+            text-align: center;
+            background: rgba(255, 200, 0, 0.08);
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            backdrop-filter: blur(2px);
+            font-size: clamp(0.95rem, 3vw, 1.3rem);
+        }
+
+        .address-info span {
+            font-weight: 700;
+            color: #ffe484;
+            background: rgba(0,0,0,0.25);
+            padding: 4px 14px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 4px;
+            border: 1px solid rgba(255, 255, 200, 0.5);
+        }
+
+        .address-info .address {
+            color: white;
+            font-weight: 600;
+            background: rgba(0,0,0,0.3);
+            padding: 5px 12px;
+            border-radius: 40px;
+            display: inline-block;
+            letter-spacing: 0.5px;
+        }
+
+        .address-info .small-note {
+            display: block;
+            color: #ffd27d;
+            font-size: 0.8em;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        /* ===== DROBNE USPRAWNIENIA RWD ===== */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px 10px 25px;
+                border-radius: 24px;
+            }
+            .banner-text h1 {
+                font-size: 1.7rem;
+                letter-spacing: 1px;
+            }
+            .fire-text p {
+                font-size: 1rem;
+            }
+            .map-button {
+                padding: 14px 20px;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .banner-text h1 {
+                font-size: 1.3rem;
+                border-width: 1px;
+            }
+            .address-info span, .address-info .address {
+                display: block;
+                width: 100%;
+                margin-top: 5px;
+            }
+        }
+
+        /* drobna korekta wyświetlania na bardzo małych ekranach */
+        .clearfix {
+            clear: both;
+        }
     </style>
 </head>
 <body>
-
-    <!-- Przycisk Pełny Ekran -->
-    <button onclick="toggleFullScreen()" class="fixed bottom-5 right-5 z-50 bg-green-700 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition active:scale-95">
-        <i class="fas fa-expand text-xl" id="fs-icon"></i>
-    </button>
-
-    <!-- Nawigacja -->
-    <nav class="bg-green-800 text-white shadow-lg sticky top-0 z-40">
-        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
-            <h1 class="text-xl md:text-2xl font-bold flex items-center tracking-tight">
-                <i class="fas fa-tractor mr-2 text-yellow-400"></i> AGRO<span class="text-yellow-400">ŁĄCZNIK</span>
-            </h1>
-            <button onclick="openAddModal()" class="bg-yellow-500 hover:bg-yellow-600 text-green-900 px-4 py-2 rounded-lg font-bold transition flex items-center text-sm">
-                <i class="fas fa-plus-circle mr-2"></i> DODAJ OGŁOSZENIE
-            </button>
-        </div>
-    </nav>
-
-    <!-- Wyszukiwarka i Filtry -->
-    <section class="bg-white border-b sticky top-[60px] z-30 shadow-sm">
-        <div class="container mx-auto p-4">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <div class="relative">
-                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
-                    <input type="text" id="searchInput" oninput="filterAds()" placeholder="Szukaj produktu, imienia, opisu..." class="w-full pl-10 pr-4 py-2 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none bg-gray-50">
-                </div>
-                <select id="roleFilter" onchange="filterAds()" class="border rounded-xl px-4 py-2 focus:ring-2 focus:ring-green-500 outline-none bg-gray-50 cursor-pointer">
-                    <option value="">Wszystkie zawody</option>
-                    <option value="Rolnik">Rolnik</option>
-                    <option value="Pszczelarz">Pszczelarz</option>
-                    <option value="Młyn">Młyn / Skup</option>
-                    <option value="Dostawca">Dostawca / Transport</option>
-                    <option value="Klient">Klient indywidualny</option>
-                </select>
-                <select id="locFilter" onchange="filterAds()" class="border rounded-xl px-4 py-2 focus:ring-2 focus:ring-green-500 outline-none bg-gray-50 cursor-pointer">
-                    <option value="">Cała Polska</option>
-                    <option value="Dolnośląskie">Dolnośląskie</option>
-                    <option value="Kujawsko-Pomorskie">Kujawsko-Pomorskie</option>
-                    <option value="Lubelskie">Lubelskie</option>
-                    <option value="Lubuskie">Lubuskie</option>
-                    <option value="Łódzkie">Łódzkie</option>
-                    <option value="Małopolskie">Małopolskie</option>
-                    <option value="Mazowieckie">Mazowieckie</option>
-                    <option value="Opolskie">Opolskie</option>
-                    <option value="Podkarpackie">Podkarpackie</option>
-                    <option value="Podlaskie">Podlaskie</option>
-                    <option value="Pomorskie">Pomorskie</option>
-                    <option value="Śląskie">Śląskie</option>
-                    <option value="Świętokrzyskie">Świętokrzyskie</option>
-                    <option value="Warmińsko-Mazurskie">Warmińsko-Mazurskie</option>
-                    <option value="Wielkopolskie">Wielkopolskie</option>
-                    <option value="Zachodniopomorskie">Zachodniopomorskie</option>
-                </select>
+    <div class="container">
+        <!-- ===== BANER ===== -->
+        <div class="banner">
+            <!-- UWAGA: plik baner_2048x916px.jpg musi znajdować się w głównym folderze Github obok tego index.html -->
+            <img src="baner_2048x916px.jpg" alt="Baner stoiska" width="2048" height="916" fetchpriority="high">
+            <div class="banner-text">
+                <h1>Stoisko Filipka<br>pod Biedrą</h1>
             </div>
         </div>
-    </section>
 
-    <!-- Główne treści -->
-    <main class="container mx-auto p-4 md:p-6">
-        <!-- Loader -->
-        <div id="loaderContainer" class="flex flex-col items-center justify-center py-20">
-            <div id="loader" class="loader ease-linear rounded-full border-4 border-t-4 border-gray-200 h-12 w-12 mb-4"></div>
-            <p class="text-gray-600 font-semibold">Pobieranie aktualnych ogłoszeń z giełdy...</p>
+        <!-- ===== NAPIS OGNIOWY (POD BANEREM) ===== -->
+        <div class="fire-text">
+            <p>zapraszamy pod osiedlową biedre, znajduje się tam gorejące stanowisko z lemoniadą prowadzone przez gorących chłopaków</p>
         </div>
 
-        <div id="adsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Tu pojawią się ogłoszenia -->
+        <!-- ===== PRZYCISK MAPY ===== -->
+        <div class="map-button-wrapper">
+            <a href="https://maps.app.goo.gl/HkCoRXABcj8sBdSE6" target="_blank" rel="noopener noreferrer" class="map-button">
+                📍 wyświetl miejsce na mapie
+            </a>
         </div>
 
-        <div id="noResults" class="hidden text-center py-20">
-            <i class="fas fa-pills text-6xl text-gray-300 mb-4"></i>
-            <p class="text-xl text-gray-500 font-medium">Brak ogłoszeń dla wybranych filtrów.</p>
-        </div>
-    </main>
-
-    <!-- Modal Dodawania -->
-    <div id="add-modal" class="hidden fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 overflow-y-auto max-h-[90vh]">
-            <div class="flex justify-between items-center mb-6 border-b pb-4">
-                <h2 class="text-2xl font-bold text-gray-800 tracking-tight">Nowe Ogłoszenie</h2>
-                <button onclick="closeAddModal()" class="text-gray-400 hover:text-red-500 transition text-2xl"><i class="fas fa-times"></i></button>
-            </div>
-            
-            <form id="adForm" class="space-y-4">
-                <div>
-                    <label class="block text-sm font-bold text-gray-700 mb-1">Tytuł (np. Sprzedam 20t Owsa)</label>
-                    <input type="text" id="fTitle" required class="w-full border p-2.5 rounded-lg focus:ring-2 focus:ring-green-500 outline-none">
-                </div>
-                
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Typ</label>
-                        <select id="fType" class="w-full border p-2.5 rounded-lg outline-none">
-                            <option value="Sprzedam">Chcę SPRZEDAĆ</option>
-                            <option value="Kupię">Chcę KUPIĆ</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Kim jesteś?</label>
-                        <select id="fWho" class="w-full border p-2.5 rounded-lg outline-none">
-                            <option>Rolnik</option>
-                            <option>Pszczelarz</option>
-                            <option>Młyn</option>
-                            <option>Dostawca</option>
-                            <option>Klient</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Cena</label>
-                        <input type="text" id="fPrice" placeholder="np. 800zł/t" class="w-full border p-2.5 rounded-lg outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Województwo</label>
-                        <input type="text" id="fLoc" placeholder="np. Lubelskie" class="w-full border p-2.5 rounded-lg outline-none">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Twoje Imię</label>
-                        <input type="text" id="fName" required class="w-full border p-2.5 rounded-lg outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-sm font-bold text-gray-700 mb-1">Telefon</label>
-                        <input type="tel" id="fPhone" required class="w-full border p-2.5 rounded-lg outline-none">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-sm font-bold text-gray-700 mb-1">Opis produktu / kogo szukasz</label>
-                    <textarea id="fDesc" rows="4" class="w-full border p-2.5 rounded-lg outline-none focus:ring-2 focus:ring-green-500"></textarea>
-                </div>
-
-                <div class="bg-yellow-50 p-4 rounded-xl border border-yellow-200 text-sm text-yellow-800">
-                    <p><i class="fas fa-info-circle mr-1 font-bold"></i> <strong>Instrukcja:</strong> Po kliknięciu "Opublikuj", zostaniesz przeniesiony na stronę GitHub. Kliknij tam zielony przycisk <strong>"Submit new issue"</strong>, aby ogłoszenie pojawiło się na liście.</p>
-                </div>
-
-                <button type="submit" class="w-full bg-green-700 text-white font-bold py-4 rounded-xl hover:bg-green-800 transition shadow-lg shadow-green-200 uppercase tracking-widest">
-                    Opublikuj na Giełdzie
-                </button>
-            </form>
+        <!-- ===== INFORMACJA O ADRESIE ===== -->
+        <div class="address-info">
+            <span>📍 pod biedronką</span>
+            <div class="address">Adres: Batalionów Chłopskich 18, Nowy Sącz</div>
+            <div class="small-note">🔥 Stoisko Filipka – zapraszamy! 🔥</div>
         </div>
     </div>
 
-    <script>
-        // --- KONFIGURACJA ---
-        const GITHUB_USER = 'kumatygoscyt284'; // <--- ZMIEŃ TO
-        const GITHUB_REPO = 'rolnik';  // <--- ZMIEŃ TO
-        // --------------------
-
-        let allAds = [];
-
-        async function fetchAds() {
-            try {
-                const response = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/issues?state=open&per_page=100`);
-                const issues = await response.json();
-                
-                allAds = issues.map(issue => {
-                    // Próbujemy wyciągnąć dane z treści Issue
-                    const body = issue.body || "";
-                    return {
-                        id: issue.number,
-                        title: issue.title,
-                        userUrl: issue.html_url,
-                        ...parseBody(body)
-                    };
-                }).filter(ad => ad.isAgroAd); // Filtruj tylko agro-ogłoszenia
-
-                document.getElementById('loaderContainer').classList.add('hidden');
-                displayAds(allAds);
-            } catch (error) {
-                console.error("Błąd pobierania:", error);
-                alert("Nie udało się pobrać ogłoszeń. Sprawdź konfigurację GitHub User/Repo.");
-            }
-        }
-
-        function parseBody(body) {
-            const data = {};
-            const lines = body.split('\n');
-            lines.forEach(line => {
-                if (line.includes('Typ:')) data.type = line.split('Typ:')[1].trim();
-                if (line.includes('Kto:')) data.who = line.split('Kto:')[1].trim();
-                if (line.includes('Cena:')) data.price = line.split('Cena:')[1].trim();
-                if (line.includes('Lokalizacja:')) data.loc = line.split('Lokalizacja:')[1].trim();
-                if (line.includes('Telefon:')) data.phone = line.split('Telefon:')[1].trim();
-                if (line.includes('Imię:')) data.name = line.split('Imię:')[1].trim();
-                if (line.includes('---OPIS---')) data.desc = body.split('---OPIS---')[1].trim();
-            });
-            data.isAgroAd = body.includes('AGRO_AD_MARKER');
-            return data;
-        }
-
-        function displayAds(ads) {
-            const grid = document.getElementById('adsGrid');
-            const noRes = document.getElementById('noResults');
-            grid.innerHTML = '';
-
-            if (ads.length === 0) {
-                noRes.classList.remove('hidden');
-                return;
-            }
-            noRes.classList.add('hidden');
-
-            ads.forEach(ad => {
-                const card = document.createElement('div');
-                const typeClass = ad.type === 'Sprzedam' ? 'type-sprzedam' : 'type-kupie';
-                const badgeColor = ad.type === 'Sprzedam' ? 'bg-blue-100 text-blue-700' : 'bg-orange-100 text-orange-700';
-                
-                card.className = `ad-card bg-white rounded-2xl shadow-sm p-5 flex flex-col ${typeClass}`;
-                card.innerHTML = `
-                    <div class="flex justify-between items-start mb-3">
-                        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${badgeColor}">${ad.type}</span>
-                        <span class="text-xs text-gray-400 font-medium"><i class="fas fa-thumbtack mr-1"></i> #${ad.id}</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-gray-800 mb-2 leading-snug">${ad.title}</h3>
-                    <div class="flex items-center text-sm text-green-700 font-bold mb-4">
-                        <i class="fas fa-user-circle mr-2 text-gray-400"></i> ${ad.who} <span class="mx-2 text-gray-300">|</span> <i class="fas fa-map-marker-alt mr-2 text-gray-400"></i> ${ad.loc}
-                    </div>
-                    <p class="text-gray-600 text-sm line-clamp-4 mb-6 italic">"${ad.desc}"</p>
-                    
-                    <div class="mt-auto border-t pt-4">
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="text-xs text-gray-400 uppercase font-bold tracking-widest">Cena</span>
-                            <span class="text-xl font-black text-green-600">${ad.price || 'Do neg.'}</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <a href="tel:${ad.phone}" class="flex-1 bg-green-600 text-white text-center py-3 rounded-xl font-bold hover:bg-green-700 transition flex items-center justify-center">
-                                <i class="fas fa-phone-alt mr-2"></i> ${ad.phone}
-                            </a>
-                        </div>
-                        <div class="text-center mt-3">
-                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Kontakt: ${ad.name}</span>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function filterAds() {
-            const search = document.getElementById('searchInput').value.toLowerCase();
-            const role = document.getElementById('roleFilter').value;
-            const loc = document.getElementById('locFilter').value;
-
-            const filtered = allAds.filter(ad => {
-                const textMatch = ad.title.toLowerCase().includes(search) || ad.desc.toLowerCase().includes(search) || ad.name.toLowerCase().includes(search);
-                const roleMatch = !role || ad.who === role;
-                const locMatch = !loc || ad.loc.includes(loc);
-                return textMatch && roleMatch && locMatch;
-            });
-            displayAds(filtered);
-        }
-
-        // Dodawanie - Przekierowanie do GitHub Issues
-        document.getElementById('adForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const title = document.getElementById('fTitle').value;
-            const type = document.getElementById('fType').value;
-            const who = document.getElementById('fWho').value;
-            const price = document.getElementById('fPrice').value;
-            const loc = document.getElementById('fLoc').value;
-            const name = document.getElementById('fName').value;
-            const phone = document.getElementById('fPhone').value;
-            const desc = document.getElementById('fDesc').value;
-
-            const body = `
-AGRO_AD_MARKER
-Typ: ${type}
-Kto: ${who}
-Cena: ${price}
-Lokalizacja: ${loc}
-Imię: ${name}
-Telefon: ${phone}
-
----OPIS---
-${desc}
-            `;
-
-            const githubUrl = `https://github.com/${GITHUB_USER}/${GITHUB_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-            
-            window.open(githubUrl, '_blank');
-            closeAddModal();
-            alert("Teraz kliknij 'Submit new issue' na stronie GitHub, aby potwierdzić dodanie!");
-        });
-
-        // UI Helpers
-        function openAddModal() { document.getElementById('add-modal').classList.remove('hidden'); }
-        function closeAddModal() { document.getElementById('add-modal').classList.add('hidden'); }
-        
-        function toggleFullScreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen();
-                document.getElementById('fs-icon').classList.replace('fa-expand', 'fa-compress');
-            } else {
-                document.exitFullscreen();
-                document.getElementById('fs-icon').classList.replace('fa-compress', 'fa-expand');
-            }
-        }
-
-        // Start
-        fetchAds();
-    </script>
+    <!-- Dodatkowy komentarz: Przygotowano zgodnie z wymaganiami: baner z żółtym filtrem, efekt ognia, responsywność, link mapy. 
+         Plik baner_2048x916px.jpg musi być w tym samym folderze co index.html na Github pages. -->
 </body>
 </html>
