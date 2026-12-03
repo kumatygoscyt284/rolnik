@@ -1,358 +1,365 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lemoniada spod biedry 🍋 | Nowy Sącz</title>
-<meta name="description" content="Lemoniada spod biedry - osiedlowe stanowisko z lemoniadą przy Biedronce, Batalionów Chłopskich 18, Nowy Sącz. Mała 3 zł, duża 5 zł. Można BLIKIEM!">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Losowanie na gwiazdkę</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-<style>
-/* ============ PODSTAWY ============ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  font-family:"Segoe UI",Roboto,Arial,sans-serif;
-  background:#1b1205;
-  color:#fff8e1;
-  overflow-x:hidden;
-  line-height:1.55;
-}
-img{display:block;max-width:100%;height:auto}
-.wrap{width:min(1100px,92vw);margin-inline:auto}
-section{padding:clamp(28px,5vw,55px) 0}
+        body {
+            background-color: #0b192c;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+        }
 
-/* ============ BANER GÓRNY - PROSTA WERSJA BEZ LAGÓW ============ */
-.hero{
-  position:relative;
-  width:100%;
-  overflow:hidden;
-  border-bottom:4px solid #ffd400;
-}
-.hero__img{
-  width:100%;
-  height:auto;
-  display:block;
-  /* Lekki filtr żółty bez obciążania GPU */
-  filter:saturate(1.2) sepia(.3);
-}
-/* Prosta żółta nakładka - bez mix-blend-mode */
-.hero__overlay{
-  position:absolute;
-  inset:0;
-  background:rgba(255,180,0,.35);
-}
-/* Proste przyciemnienie pod tekst - bez mix-blend-mode */
-.hero__dark{
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,.45);
-}
-.hero__content{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:12px;
-}
-.hero h1{
-  font-size:clamp(1.8rem,6.5vw,4.5rem);
-  font-weight:900;
-  letter-spacing:.5px;
-  line-height:1.1;
-  color:#fff;
-  text-shadow:3px 3px 0 #000, 0 0 20px rgba(0,0,0,.8);
-}
-.hero__sub{
-  margin-top:.6em;
-  font-size:clamp(.75rem,2.4vw,1.2rem);
-  font-weight:700;
-  color:#ffe680;
-  text-shadow:0 2px 8px rgba(0,0,0,.9);
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: auto;
+            text-align: center;
+        }
 
-/* ============ NAPIS Z EFEKTEM OGNIA - STATYCZNY ============ */
-.fire-box{
-  text-align:center;
-  padding:clamp(18px,4vw,34px) clamp(14px,4vw,34px);
-  background:#1a0f05;
-  border:2px solid rgba(255,150,0,.45);
-  border-radius:20px;
-}
-.fire-text{
-  font-size:clamp(1.15rem,3.6vw,2.2rem);
-  font-weight:900;
-  line-height:1.4;
-  letter-spacing:.3px;
-  /* Gradient ognia */
-  background:linear-gradient(0deg,
-      #ff2a00 0%, #ff6a00 25%, #ff9d00 45%,
-      #ffcf1a 65%, #ffe97a 82%, #fffbe0 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  -webkit-text-fill-color:transparent;
-  /* Wyraźny cień dla czytelności */
-  filter:drop-shadow(0 2px 4px rgba(255,100,0,.6));
-}
-.flames{
-  font-size:clamp(1.2rem,3.5vw,2rem);
-  letter-spacing:.3em;
-  margin-bottom:.35em;
-}
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
 
-/* ============ KARTY ============ */
-.card{
-  background:#2a1a08;
-  border:2px solid rgba(255,214,0,.4);
-  border-radius:20px;
-  padding:clamp(20px,4vw,32px);
-  text-align:center;
-}
-h2{
-  font-size:clamp(1.4rem,4.5vw,2.2rem);
-  font-weight:900;
-  color:#ffd400;
-  margin-bottom:.5em;
-}
-.addr{
-  font-size:clamp(1rem,2.9vw,1.3rem);
-  font-weight:700;
-  color:#fff;
-}
-.addr small{display:block;font-weight:500;color:#ffe9a8;font-size:.85em;margin-top:.4em}
+        .screen.active {
+            display: block;
+        }
 
-/* PRZYCISKI */
-.btn{
-  display:inline-block;
-  margin-top:18px;
-  padding:15px 30px;
-  font-size:clamp(1rem,2.8vw,1.2rem);
-  font-weight:900;
-  text-decoration:none;
-  color:#231400;
-  background:#ffc400;
-  border-radius:999px;
-  border:3px solid #fff3b0;
-  box-shadow:0 6px 0 #b06f00;
-  transition:transform .15s;
-  touch-action:manipulation;
-}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b06f00}
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-/* ============ CENNIK ============ */
-.prices{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-  gap:16px;
-  margin-top:20px;
-}
-.price{
-  background:#1a0f05;
-  border:2px dashed rgba(255,214,0,.6);
-  border-radius:18px;
-  padding:20px 14px;
-}
-.price .emo{font-size:clamp(2.2rem,7vw,3.2rem);line-height:1;display:block}
-.price .name{font-size:clamp(1rem,3vw,1.25rem);font-weight:700;margin:.3em 0 .15em}
-.price .cost{
-  font-size:clamp(1.5rem,4.5vw,2.2rem);
-  font-weight:900;
-  color:#ffd400;
-}
+        /* Świecący napis */
+        .glow-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-top: 25vh;
+            margin-bottom: 40px;
+            text-shadow: 
+                0 0 10px #ffd700,
+                0 0 20px #ffd700,
+                0 0 40px #ff8c00,
+                0 0 80px #ff4500;
+            animation: pulseGlow 2s infinite alternate;
+        }
 
-/* ============ MOŻNA BLIKIEM - PROSTE ============ */
-.blik-wrap{text-align:center}
-.blik{
-  display:inline-block;
-  font-size:clamp(1.4rem,5vw,2.8rem);
-  font-weight:900;
-  padding:.35em .9em;
-  border-radius:999px;
-  color:#fff;
-  background:#1e3ab0;
-  border:3px solid #ffffff;
-  text-shadow:0 2px 6px rgba(0,0,0,.5);
-}
+        @keyframes pulseGlow {
+            from {
+                text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700, 0 0 30px #ff8c00;
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #ffd700, 0 0 50px #ff4500, 0 0 70px #ff4500;
+            }
+        }
 
-/* ============ BANER DOLNY ============ */
-.banner2{
-  position:relative;
-  width:100%;
-  overflow:hidden;
-  border-block:4px solid #ffd400;
-  background:#120c02;
-}
-.banner2 img{
-  width:150%;
-  max-width:none;
-  margin-left:-25%;
-  filter:saturate(1.2) sepia(.2);
-}
-@media(min-width:900px){
-  .banner2 img{width:135%;margin-left:-17.5%}
-}
+        /* Przycisk główny */
+        .btn-primary {
+            background-color: #c81d25;
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(200, 29, 37, 0.5);
+            transition: transform 0.2s, background-color 0.2s;
+        }
 
-/* ============ STOPKA ============ */
-footer{
-  margin-top:20px;
-  padding:30px 0 40px;
-  background:#0d0802;
-  border-top:3px solid rgba(255,214,0,.5);
-  text-align:center;
-}
-.clocks{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:14px;
-  margin-bottom:22px;
-}
-.clock{
-  background:rgba(255,214,0,.08);
-  border:2px solid rgba(255,214,0,.35);
-  border-radius:16px;
-  padding:14px 10px;
-}
-.clock h3{font-size:1rem;letter-spacing:1.5px;text-transform:uppercase;color:#ffd400;font-weight:800}
-.clock .time{
-  font-family:"Courier New",monospace;
-  font-size:clamp(1.7rem,5.5vw,2.4rem);
-  font-weight:900;
-  color:#fff;
-  letter-spacing:2px;
-}
-.clock .date{font-size:.85rem;color:#ffe9a8}
-.sign{font-size:.95rem;color:#ffe9a8}
-.sign strong{color:#ffd400}
-.tiny{font-size:.8rem;opacity:.7;margin-top:8px}
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
 
-/* ============ WYŁĄCZ ANIMACJE DLA SŁABSZYCH TELEFONÓW ============ */
-@media (prefers-reduced-motion: reduce){
-  *{animation:none !important;transition:none !important}
-}
-</style>
+        /* Ekran 2: Kafelki z imionami */
+        h2 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #ffd700;
+        }
+
+        .tiles-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .tile {
+            background-color: #162b4d;
+            border: 2px solid #2b4c7e;
+            color: #ffffff;
+            padding: 18px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tile:hover, .tile:active {
+            background-color: #1f3d6d;
+            border-color: #ffd700;
+            transform: scale(1.02);
+        }
+
+        /* Ekran 3: Wynik i kategorie */
+        .result-box {
+            background-color: #162b4d;
+            border: 2px solid #ffd700;
+            border-radius: 15px;
+            padding: 25px 15px;
+            margin-bottom: 25px;
+        }
+
+        .result-label {
+            font-size: 1.1rem;
+            color: #b0c4de;
+            margin-bottom: 10px;
+        }
+
+        .drawn-person {
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+
+        .wishlist-info {
+            background-color: #0b192c;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .wishlist-status {
+            color: #8899a6;
+            font-style: italic;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* Lista kategorii */
+        .categories-section {
+            text-align: left;
+            background-color: #162b4d;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .categories-section h3 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+
+        .categories-subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #b0c4de;
+            margin-bottom: 20px;
+        }
+
+        .category-item {
+            background-color: #0b192c;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #2b4c7e;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .category-header input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #c81d25;
+        }
+
+        .clarify-input {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #2b4c7e;
+            background-color: #162b4d;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .clarify-input::placeholder {
+            color: #7f94b0;
+        }
+
+        .btn-back {
+            margin-top: 25px;
+            margin-bottom: 30px;
+            background: transparent;
+            border: 1px solid #7f94b0;
+            color: #b0c4de;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+    </style>
 </head>
-
 <body>
 
-<!-- BANER GÓRNY -->
-<header class="hero">
-  <img class="hero__img" src="baner_2048x916px.jpg" alt="Baner - Lemoniada spod biedry">
-  <div class="hero__overlay"></div>
-  <div class="hero__dark"></div>
-  <div class="hero__content">
-    <h1>🍋 Lemoniada spod biedry 🍋</h1>
-    <div class="hero__sub">Nowy Sącz &bull; osiedlowy klasyk</div>
-  </div>
-</header>
+<div class="container">
 
-<!-- NAPIS OGNIOWY -->
-<section>
-  <div class="wrap">
-    <div class="fire-box">
-      <div class="flames">🔥🔥🔥🔥🔥</div>
-      <p class="fire-text">Zapraszamy pod osiedlową biedrę, znajduje się tam gorejące stanowisko z lemoniadą prowadzone przez gorących chłopaków</p>
+    <!-- EKRAN 1: Powitalny -->
+    <div id="screen-1" class="screen active">
+        <div class="glow-text">Losowanie na gwiazdkę</div>
+        <button class="btn-primary" onclick="goToScreen(2)">przejdź dalej</button>
     </div>
-  </div>
-</section>
 
-<!-- LOKALIZACJA -->
-<section>
-  <div class="wrap">
-    <div class="card">
-      <h2>📍 Gdzie nas znajdziesz?</h2>
-      <p class="addr">
-        Pod Biedronką<br>
-        ul. Batalionów Chłopskich 18, Nowy Sącz
-        <small>Szukaj żółtego stanowiska i zapachu świeżych cytryn 🍋</small>
-      </p>
-      <a class="btn" href="https://maps.app.goo.gl/HkCoRXABcj8sBdSE6" target="_blank" rel="noopener">
-        🗺️ Wyświetl miejsce na mapie
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- CENNIK -->
-<section>
-  <div class="wrap">
-    <div class="card">
-      <h2>💰 Cennik</h2>
-      <div class="prices">
-        <div class="price">
-          <span class="emo">🥤</span>
-          <div class="name">Mała lemoniada</div>
-          <div class="cost">3 zł</div>
+    <!-- EKRAN 2: Wybór osoby -->
+    <div id="screen-2" class="screen">
+        <h2>Wybierz siebie z listy</h2>
+        <div class="tiles-grid">
+            <button class="tile" onclick="selectUser('Aga')">Aga</button>
+            <button class="tile" onclick="selectUser('Artur')">Artur</button>
+            <button class="tile" onclick="selectUser('Adam')">Adam</button>
+            <button class="tile" onclick="selectUser('Jacek')">Jacek</button>
+            <button class="tile" onclick="selectUser('Julka')">Julka</button>
         </div>
-        <div class="price">
-          <span class="emo">🍹</span>
-          <div class="name">Duża lemoniada</div>
-          <div class="cost">5 zł</div>
-        </div>
-      </div>
     </div>
-  </div>
-</section>
 
-<!-- BLIK -->
-<section>
-  <div class="wrap blik-wrap">
-    <div class="blik">💸 MOŻNA BLIKIEM 💸</div>
-  </div>
-</section>
+    <!-- EKRAN 3: Wynik i lista kategorii -->
+    <div id="screen-3" class="screen">
+        <div class="result-box">
+            <div class="result-label">Twoja wylosowana osoba to:</div>
+            <div id="drawn-name" class="drawn-person"></div>
+            
+            <div class="wishlist-info">
+                <span id="wishlist-prompt"></span>
+                <span class="wishlist-status">(nie dodano kategorii)</span>
+            </div>
+        </div>
 
-<!-- BANER DOLNY -->
-<div class="banner2">
-  <img src="baner_2048x916px.jpg" alt="Lemoniada spod biedry - baner">
+        <div class="categories-section">
+            <h3>Dodaj swoje kategorie</h3>
+            <p class="categories-subtitle">Zaznacz co Cię interesuje (zostaje tylko na Twoim telefonie)</p>
+            <div id="categories-list"></div>
+        </div>
+
+        <button class="btn-back" onclick="goToScreen(2)">← Wróć do wyboru imienia</button>
+    </div>
+
 </div>
 
-<!-- STOPKA -->
-<footer>
-  <div class="wrap">
-    <div class="clocks">
-      <div class="clock">
-        <h3>🇵🇱 Czas w Polsce</h3>
-        <div class="time" id="czasPolska">--:--:--</div>
-        <div class="date" id="dataPolska">&nbsp;</div>
-      </div>
-      <div class="clock">
-        <h3>🛁 Czas w Ciechocinku</h3>
-        <div class="time" id="czasCiechocinek">--:--:--</div>
-        <div class="date" id="dataCiechocinek">&nbsp;</div>
-      </div>
-    </div>
-
-    <p class="sign">Strona została zrobiona <strong>14.08.2026</strong></p>
-    <p class="sign">🍋 Lemoniada spod biedry &bull; Batalionów Chłopskich 18, Nowy Sącz 🍋</p>
-    <p class="tiny">Ciechocinek leży w Polsce, więc czas ten sam — ale i tak fajnie wiedzieć 😉</p>
-  </div>
-</footer>
-
 <script>
-(function(){
-  var strefa = 'Europe/Warsaw';
-  var fmtCzas = new Intl.DateTimeFormat('pl-PL', {
-    timeZone: strefa, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
-  });
-  var fmtData = new Intl.DateTimeFormat('pl-PL', {
-    timeZone: strefa, weekday:'long', day:'2-digit', month:'long', year:'numeric'
-  });
+    // Konfiguracja par (Kto kogo wylosował + odmiana imienia do tekstu)
+    const pairs = {
+        "Aga": { target: "Jacek", text: "Jacek chciałby dostać prezent z takich kategorii:" },
+        "Jacek": { target: "Adam", text: "Adam chciałby dostać prezent z takich kategorii:" },
+        "Adam": { target: "Artur", text: "Artur chciałby dostać prezent z takich kategorii:" },
+        "Artur": { target: "Julka", text: "Julka chciałaby dostać prezent z takich kategorii:" },
+        "Julka": { target: "Aga", text: "Aga chciałaby dostać prezent z takich kategorii:" }
+    };
 
-  function odswiez(){
-    var teraz = new Date();
-    document.getElementById('czasPolska').textContent = fmtCzas.format(teraz);
-    document.getElementById('dataPolska').textContent = fmtData.format(teraz);
-    document.getElementById('czasCiechocinek').textContent = fmtCzas.format(teraz);
-    document.getElementById('dataCiechocinek').textContent = fmtData.format(teraz);
-  }
+    // Lista 40 kategorii
+    const categories = [
+        "Samochody i motoryzacja",
+        "Nagłośnienie i audio",
+        "Zdrowie i profilaktyka",
+        "Odżywki i suplementy",
+        "Kosmetyki i pielęgnacja",
+        "Zużywalne rzeczy (kawa, herbata, świeczki itp.)",
+        "Elektronika i gadżety",
+        "Książki i audiobooki",
+        "Gry planszowe i karciane",
+        "Gry wideo i akcesoria",
+        "Ubrania i modne dodatki",
+        "Obuwie i skarpetki",
+        "Biżuteria i zegarki",
+        "Perfumy i zapachy",
+        "Sport i fitness",
+        "Turystyka i podróże",
+        "Narzędzia i majsterkowanie",
+        "Dom i wystrój wnętrz",
+        "Kuchnia i gotowanie",
+        "Alkohole i trunki",
+        "Słodycze i przekąski",
+        "Zwierzęta i akcesoria dla pupila",
+        "Rośliny i ogród",
+        "Muzyka i instrumenty",
+        "Sztuka, malowanie i rękodzieło",
+        "Fotografia i wideo",
+        "Bilety (kino, teatr, koncert)",
+        "Vouchery i karty podarunkowe",
+        "Relaks i SPA",
+        "Akcesoria do telefonu",
+        "Komputery i akcesoria PC",
+        "Rower i akcesoria rowerowe",
+        "Wędkarstwo",
+        "Camping i survival",
+        "Artykuły biurowe i kalendarze",
+        "Pościel, koce i tekstylia",
+        "Torby, plecaki i portfele",
+        "Okulary przeciwsłoneczne",
+        "Eko i zero waste",
+        "Niespodzianka (zdaję się na Ciebie)"
+    ];
 
-  odswiez();
-  setInterval(odswiez, 1000);
-})();
+    // Przełączanie ekranów
+    function goToScreen(screenNumber) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById('screen-' + screenNumber).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // Wybór użytkownika i pokazanie wyniku
+    function selectUser(userName) {
+        const result = pairs[userName];
+        document.getElementById('drawn-name').textContent = result.target;
+        document.getElementById('wishlist-prompt').textContent = result.text;
+        goToScreen(3);
+    }
+
+    // Generowanie listy 40 kategorii z polem "doprecyzuj"
+    function renderCategories() {
+        const listContainer = document.getElementById('categories-list');
+        
+        categories.forEach((cat, index) => {
+            const item = document.createElement('div');
+            item.className = 'category-item';
+            
+            item.innerHTML = `
+                <label class="category-header">
+                    <input type="checkbox" id="cat-${index}">
+                    <span>${cat}</span>
+                </label>
+                <input type="text" class="clarify-input" placeholder="doprecyzuj">
+            `;
+            
+            listContainer.appendChild(item);
+        });
+    }
+
+    // Uruchomienie generowania kategorii po załadowaniu strony
+    renderCategories();
 </script>
 
 </body>
