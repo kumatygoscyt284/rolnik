@@ -1,365 +1,499 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Losowanie na gwiazdkę</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Prezentownik</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --accent: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
 
-        body {
-            background-color: #0b192c;
-            color: #ffffff;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-            padding: 20px;
-        }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        .container {
-            width: 100%;
-            max-width: 480px;
-            margin: auto;
-            text-align: center;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
 
-        .screen {
-            display: none;
-            animation: fadeIn 0.4s ease-in-out;
-        }
+    .container {
+      width: 100%;
+      max-width: 440px;
+      padding-bottom: 40px;
+    }
 
-        .screen.active {
-            display: block;
-        }
+    header {
+      text-align: center;
+      margin: 20px 0 28px;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    header h1 {
+      font-size: 28px;
+      margin: 0 0 8px;
+      letter-spacing: -0.5px;
+    }
 
-        /* Świecący napis */
-        .glow-text {
-            font-size: 2.5rem;
-            font-weight: bold;
-            color: #fff;
-            margin-top: 25vh;
-            margin-bottom: 40px;
-            text-shadow: 
-                0 0 10px #ffd700,
-                0 0 20px #ffd700,
-                0 0 40px #ff8c00,
-                0 0 80px #ff4500;
-            animation: pulseGlow 2s infinite alternate;
-        }
+    header p {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 15px;
+    }
 
-        @keyframes pulseGlow {
-            from {
-                text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700, 0 0 30px #ff8c00;
-            }
-            to {
-                text-shadow: 0 0 20px #fff, 0 0 30px #ffd700, 0 0 50px #ff4500, 0 0 70px #ff4500;
-            }
-        }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
 
-        /* Przycisk główny */
-        .btn-primary {
-            background-color: #c81d25;
-            color: white;
-            border: none;
-            padding: 15px 35px;
-            font-size: 1.2rem;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(200, 29, 37, 0.5);
-            transition: transform 0.2s, background-color 0.2s;
-        }
+    label.section-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
 
-        .btn-primary:active {
-            transform: scale(0.96);
-        }
+    select {
+      width: 100%;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 20px;
+      cursor: pointer;
+    }
 
-        /* Ekran 2: Kafelki z imionami */
-        h2 {
-            font-size: 1.6rem;
-            margin-bottom: 25px;
-            color: #ffd700;
-        }
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
 
-        .tiles-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+    /* Kafelki kategorii pod kciuk */
+    .cat-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
 
-        .tile {
-            background-color: #162b4d;
-            border: 2px solid #2b4c7e;
-            color: #ffffff;
-            padding: 18px;
-            font-size: 1.3rem;
-            font-weight: 600;
-            border-radius: 15px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
+    .cat-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
 
-        .tile:hover, .tile:active {
-            background-color: #1f3d6d;
-            border-color: #ffd700;
-            transform: scale(1.02);
-        }
+    .cat-item input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
 
-        /* Ekran 3: Wynik i kategorie */
-        .result-box {
-            background-color: #162b4d;
-            border: 2px solid #ffd700;
-            border-radius: 15px;
-            padding: 25px 15px;
-            margin-bottom: 25px;
-        }
+    .cat-icon {
+      font-size: 22px;
+      margin-right: 14px;
+    }
 
-        .result-label {
-            font-size: 1.1rem;
-            color: #b0c4de;
-            margin-bottom: 10px;
-        }
+    .cat-text {
+      flex: 1;
+    }
 
-        .drawn-person {
-            font-size: 2.4rem;
-            font-weight: bold;
-            color: #ffd700;
-            margin-bottom: 15px;
-        }
+    .cat-title {
+      display: block;
+      font-weight: 600;
+      font-size: 16px;
+    }
 
-        .wishlist-info {
-            background-color: #0b192c;
-            padding: 15px;
-            border-radius: 10px;
-            font-size: 1rem;
-            line-height: 1.4;
-        }
+    .cat-sub {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
-        .wishlist-status {
-            color: #8899a6;
-            font-style: italic;
-            margin-top: 8px;
-            display: block;
-        }
+    .cat-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
 
-        /* Lista kategorii */
-        .categories-section {
-            text-align: left;
-            background-color: #162b4d;
-            padding: 20px;
-            border-radius: 15px;
-        }
+    .cat-item:has(input:checked) {
+      border-color: var(--primary);
+      background: rgba(16, 185, 129, 0.1);
+    }
 
-        .categories-section h3 {
-            text-align: center;
-            color: #ffd700;
-            margin-bottom: 5px;
-            font-size: 1.3rem;
-        }
+    .cat-item:has(input:checked) .cat-check {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
 
-        .categories-subtitle {
-            text-align: center;
-            font-size: 0.85rem;
-            color: #b0c4de;
-            margin-bottom: 20px;
-        }
+    textarea {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-family: inherit;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      resize: vertical;
+      min-height: 110px;
+    }
 
-        .category-item {
-            background-color: #0b192c;
-            padding: 12px;
-            border-radius: 10px;
-            margin-bottom: 10px;
-            border: 1px solid #2b4c7e;
-        }
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
 
-        .category-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.05rem;
-            cursor: pointer;
-        }
+    button.btn-save {
+      width: 100%;
+      padding: 18px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
 
-        .category-header input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            accent-color: #c81d25;
-        }
+    button.btn-save:active {
+      transform: scale(0.98);
+      background: var(--primary-dark);
+    }
 
-        .clarify-input {
-            width: 100%;
-            margin-top: 10px;
-            padding: 8px 12px;
-            border-radius: 8px;
-            border: 1px solid #2b4c7e;
-            background-color: #162b4d;
-            color: #ffffff;
-            font-size: 0.95rem;
-        }
+    .status-toast {
+      text-align: center;
+      margin-top: 14px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--primary);
+      min-height: 22px;
+    }
 
-        .clarify-input::placeholder {
-            color: #7f94b0;
-        }
+    /* Karty wyników (Etap 2) */
+    .result-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      border-left: 5px solid var(--primary);
+    }
 
-        .btn-back {
-            margin-top: 25px;
-            margin-bottom: 30px;
-            background: transparent;
-            border: 1px solid #7f94b0;
-            color: #b0c4de;
-            padding: 10px 20px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.95rem;
-        }
-    </style>
+    .result-card.small-gift {
+      border-left-color: var(--accent);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .small-gift .badge {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+    }
+
+    .target-name {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 0 12px;
+    }
+
+    .detail-block {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .detail-label {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
 </head>
 <body>
 
 <div class="container">
+  <header>
+    <h1>🎁 Akcja Prezent</h1>
+    <p>Wybierz siebie i ogarnijmy temat</p>
+  </header>
 
-    <!-- EKRAN 1: Powitalny -->
-    <div id="screen-1" class="screen active">
-        <div class="glow-text">Losowanie na gwiazdkę</div>
-        <button class="btn-primary" onclick="goToScreen(2)">przejdź dalej</button>
+  <div class="card">
+    <label class="section-title" for="userSelect">1. Kim jesteś?</label>
+    <select id="userSelect" onchange="handleUserChange()">
+      <option value="">-- Kliknij i wybierz imię --</option>
+      <option value="Artur">Artur</option>
+      <option value="Jacek">Jacek</option>
+      <option value="Julia">Julia</option>
+      <option value="Adam">Adam</option>
+      <option value="Aga">Aga</option>
+    </select>
+  </div>
+
+  <!-- ETAP 1: DZIEŃ PIERWSZY (ŻYCZENIA) -->
+  <div id="etap1" class="hidden">
+    <div class="card">
+      <label class="section-title">2. Co sprawi Ci radość?</label>
+      <div class="cat-grid">
+        <label class="cat-item">
+          <input type="checkbox" value="Gadżety i Tech">
+          <span class="cat-icon">🎧</span>
+          <span class="cat-text">
+            <span class="cat-title">Gadżety i Tech</span>
+            <span class="cat-sub">Akcesoria, elektronika, przydatne bajery</span>
+          </span>
+          <span class="cat-check">✓</span>
+        </label>
+
+        <label class="cat-item">
+          <input type="checkbox" value="Styl i Wygoda">
+          <span class="cat-icon">👕</span>
+          <span class="cat-text">
+            <span class="cat-title">Styl i Wygoda</span>
+            <span class="cat-sub">Ciuchy, dodatki, czapki, skarpety</span>
+          </span>
+          <span class="cat-check">✓</span>
+        </label>
+
+        <label class="cat-item">
+          <input type="checkbox" value="Kultura i Chill">
+          <span class="cat-icon">🎮</span>
+          <span class="cat-text">
+            <span class="cat-title">Kultura i Chill</span>
+            <span class="cat-sub">Książki, gry, planszówki, płyty</span>
+          </span>
+          <span class="cat-check">✓</span>
+        </label>
+
+        <label class="cat-item">
+          <input type="checkbox" value="Smaki i Aromaty">
+          <span class="cat-icon">☕</span>
+          <span class="cat-text">
+            <span class="cat-title">Smaki i Aromaty</span>
+            <span class="cat-sub">Dobra kawa, herbata, słodycze, alko</span>
+          </span>
+          <span class="cat-check">✓</span>
+        </label>
+
+        <label class="cat-item">
+          <input type="checkbox" value="Praktyczne i Do Domu">
+          <span class="cat-icon">🏠</span>
+          <span class="cat-text">
+            <span class="cat-title">Praktyczne i Do Domu</span>
+            <span class="cat-sub">Kubki, świece, kosmetyki, rzeczy na co dzień</span>
+          </span>
+          <span class="cat-check">✓</span>
+        </label>
+      </div>
     </div>
 
-    <!-- EKRAN 2: Wybór osoby -->
-    <div id="screen-2" class="screen">
-        <h2>Wybierz siebie z listy</h2>
-        <div class="tiles-grid">
-            <button class="tile" onclick="selectUser('Aga')">Aga</button>
-            <button class="tile" onclick="selectUser('Artur')">Artur</button>
-            <button class="tile" onclick="selectUser('Adam')">Adam</button>
-            <button class="tile" onclick="selectUser('Jacek')">Jacek</button>
-            <button class="tile" onclick="selectUser('Julka')">Julka</button>
-        </div>
+    <div class="card">
+      <label class="section-title" for="opisInput">3. Konkrety / podpowiedzi</label>
+      <textarea id="opisInput" placeholder="Np. rozmiar M, ulubiona kawa ziarnista, konkretna książka albo czego na pewno NIE kupować..."></textarea>
     </div>
 
-    <!-- EKRAN 3: Wynik i lista kategorii -->
-    <div id="screen-3" class="screen">
-        <div class="result-box">
-            <div class="result-label">Twoja wylosowana osoba to:</div>
-            <div id="drawn-name" class="drawn-person"></div>
-            
-            <div class="wishlist-info">
-                <span id="wishlist-prompt"></span>
-                <span class="wishlist-status">(nie dodano kategorii)</span>
-            </div>
-        </div>
+    <button class="btn-save" id="saveBtn" onclick="saveWishlist()">Zapisz moje typy</button>
+    <div id="statusMsg" class="status-toast"></div>
+  </div>
 
-        <div class="categories-section">
-            <h3>Dodaj swoje kategorie</h3>
-            <p class="categories-subtitle">Zaznacz co Cię interesuje jako prezencik</p>
-            <div id="categories-list"></div>
-        </div>
+  <!-- ETAP 2: DZIEŃ DRUGI (WYNIKI LOSOWANIA) -->
+  <div id="etap2" class="hidden">
+    <div class="card">
+      <label class="section-title">Twoje cele na zakupy</label>
 
-        <button class="btn-back" onclick="goToScreen(2)">← Wróć do wyboru imienia</button>
+      <div class="result-card">
+        <span class="badge">🎁 Prezent Normalny</span>
+        <div class="target-name" id="normName">...</div>
+        <div class="detail-block">
+          <span class="detail-label">Wybrane kategorie:</span>
+          <span id="normKat">-</span>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label">Podpowiedź / Opis:</span>
+          <span id="normOpis">-</span>
+        </div>
+      </div>
+
+      <div class="result-card small-gift" style="margin-bottom: 0;">
+        <span class="badge">🎀 Prezent Drobny</span>
+        <div class="target-name" id="drobName">...</div>
+        <div class="detail-block">
+          <span class="detail-label">Wybrane kategorie:</span>
+          <span id="drobKat">-</span>
+        </div>
+        <div class="detail-block">
+          <span class="detail-label">Podpowiedź / Opis:</span>
+          <span id="drobOpis">-</span>
+        </div>
+      </div>
     </div>
-
+  </div>
 </div>
 
 <script>
-    // Konfiguracja par (Kto kogo wylosował + odmiana imienia do tekstu)
-    const pairs = {
-        "Aga": { target: "Jacek", text: "Jacek chciałby dostać prezent z takich kategorii:" },
-        "Jacek": { target: "Adam", text: "Adam chciałby dostać prezent z takich kategorii:" },
-        "Adam": { target: "Artur", text: "Artur chciałby dostać prezent z takich kategorii:" },
-        "Artur": { target: "Julka", text: "Julka chciałaby dostać prezent z takich kategorii:" },
-        "Julka": { target: "Aga", text: "Aga chciałaby dostać prezent z takich kategorii:" }
-    };
+  // === KONFIGURACJA SUPABASE ===
+  const SUPABASE_URL = 'https://pppffuqqcmizvowfdqjd.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_Ct12fROLnHCfhqyXB0y8Xg_348YMTb3';
+  
+  // ZMIEŃ NA 2 JUTRO, KIEDY WPISZESZ WYNIKI W SUPABASE!
+  const AKTUALNY_ETAP = 1; 
+  // =============================
 
-    // Lista 40 kategorii
-    const categories = [
-        "Samochody i motoryzacja",
-        "Nagłośnienie i audio",
-        "Zdrowie i profilaktyka",
-        "Odżywki i suplementy",
-        "Kosmetyki i pielęgnacja",
-        "Zużywalne rzeczy (kawa, herbata, świeczki itp.)",
-        "Elektronika i gadżety",
-        "Książki i audiobooki",
-        "Gry planszowe i karciane",
-        "Gry wideo i akcesoria",
-        "Ubrania i modne dodatki",
-        "Obuwie i skarpetki",
-        "Biżuteria i zegarki",
-        "Perfumy i zapachy",
-        "Sport i fitness",
-        "Turystyka i podróże",
-        "Narzędzia i majsterkowanie",
-        "Dom i wystrój wnętrz",
-        "Kuchnia i gotowanie",
-        "Alkohole i trunki",
-        "Słodycze i przekąski",
-        "Zwierzęta i akcesoria dla pupila",
-        "Rośliny i ogród",
-        "Muzyka i instrumenty",
-        "Sztuka, malowanie i rękodzieło",
-        "Fotografia i wideo",
-        "Bilety (kino, teatr, koncert)",
-        "Vouchery i karty podarunkowe",
-        "Relaks i SPA",
-        "Akcesoria do telefonu",
-        "Komputery i akcesoria PC",
-        "Rower i akcesoria rowerowe",
-        "Wędkarstwo",
-        "Camping i survival",
-        "Artykuły biurowe i kalendarze",
-        "Pościel, koce i tekstylia",
-        "Torby, plecaki i portfele",
-        "Okulary przeciwsłoneczne",
-        "Eko i zero waste",
-        "Niespodzianka (zdaję się na Ciebie)"
-    ];
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Przełączanie ekranów
-    function goToScreen(screenNumber) {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById('screen-' + screenNumber).classList.add('active');
-        window.scrollTo(0, 0);
+  async function handleUserChange() {
+    const imie = document.getElementById('userSelect').value;
+    const statusMsg = document.getElementById('statusMsg');
+    statusMsg.innerText = '';
+    
+    if (!imie) {
+      document.getElementById('etap1').classList.add('hidden');
+      document.getElementById('etap2').classList.add('hidden');
+      return;
     }
 
-    // Wybór użytkownika i pokazanie wyniku
-    function selectUser(userName) {
-        const result = pairs[userName];
-        document.getElementById('drawn-name').textContent = result.target;
-        document.getElementById('wishlist-prompt').textContent = result.text;
-        goToScreen(3);
-    }
+    if (AKTUALNY_ETAP === 1) {
+      document.getElementById('etap1').classList.remove('hidden');
+      document.getElementById('etap2').classList.add('hidden');
+      
+      // Wyczyść przed załadowaniem
+      document.getElementById('opisInput').value = 'Ładowanie...';
+      document.querySelectorAll('.cat-item input').forEach(cb => cb.checked = false);
 
-    // Generowanie listy 40 kategorii z polem "doprecyzuj"
-    function renderCategories() {
-        const listContainer = document.getElementById('categories-list');
-        
-        categories.forEach((cat, index) => {
-            const item = document.createElement('div');
-            item.className = 'category-item';
-            
-            item.innerHTML = `
-                <label class="category-header">
-                    <input type="checkbox" id="cat-${index}">
-                    <span>${cat}</span>
-                </label>
-                <input type="text" class="clarify-input" placeholder="doprecyzuj">
-            `;
-            
-            listContainer.appendChild(item);
+      const { data, error } = await db.from('prezentownik').select('*').eq('imie', imie).single();
+      
+      if (data) {
+        document.getElementById('opisInput').value = data.opis || '';
+        document.querySelectorAll('.cat-item input').forEach(cb => {
+          cb.checked = (data.kategorie || []).includes(cb.value);
         });
+      } else {
+        document.getElementById('opisInput').value = '';
+      }
+    } else if (AKTUALNY_ETAP === 2) {
+      document.getElementById('etap1').classList.add('hidden');
+      document.getElementById('etap2').classList.remove('hidden');
+      loadDrawResults(imie);
+    }
+  }
+
+  async function saveWishlist() {
+    const imie = document.getElementById('userSelect').value;
+    const opis = document.getElementById('opisInput').value;
+    const kategorie = Array.from(document.querySelectorAll('.cat-item input:checked')).map(cb => cb.value);
+    const btn = document.getElementById('saveBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    btn.innerText = 'Zapisywanie...';
+    btn.disabled = true;
+
+    const { error } = await db
+      .from('prezentownik')
+      .update({ kategorie: kategorie, opis: opis })
+      .eq('imie', imie);
+
+    btn.innerText = 'Zapisz moje typy';
+    btn.disabled = false;
+
+    if (error) {
+      statusMsg.style.color = '#ef4444';
+      statusMsg.innerText = '❌ Błąd zapisu: ' + error.message;
+    } else {
+      statusMsg.style.color = '#10b981';
+      statusMsg.innerText = '✅ Zapisano w bazie! Możesz zamknąć stronę.';
+    }
+  }
+
+  async function loadDrawResults(imie) {
+    document.getElementById('normName').innerText = 'Ładowanie...';
+    document.getElementById('drobName').innerText = 'Ładowanie...';
+
+    const { data: user } = await db.from('prezentownik').select('prezent_normalny, prezent_drobny').eq('imie', imie).single();
+    
+    if (!user || !user.prezent_normalny || !user.prezent_drobny) {
+      document.getElementById('normName').innerText = 'Brak danych';
+      document.getElementById('drobName').innerText = 'Losowanie jeszcze trwa!';
+      return;
     }
 
-    // Uruchomienie generowania kategorii po załadowaniu strony
-    renderCategories();
+    const { data: targetNorm } = await db.from('prezentownik').select('*').eq('imie', user.prezent_normalny).single();
+    const { data: targetDrob } = await db.from('prezentownik').select('*').eq('imie', user.prezent_drobny).single();
+
+    if (targetNorm) {
+      document.getElementById('normName').innerText = targetNorm.imie;
+      document.getElementById('normKat').innerText = (targetNorm.kategorie && targetNorm.kategorie.length > 0) ? targetNorm.kategorie.join(', ') : 'Brak wybranych kategorii';
+      document.getElementById('normOpis').innerText = targetNorm.opis || 'Brak dodatkowego opisu';
+    }
+
+    if (targetDrob) {
+      document.getElementById('drobName').innerText = targetDrob.imie;
+      document.getElementById('drobKat').innerText = (targetDrob.kategorie && targetDrob.kategorie.length > 0) ? targetDrob.kategorie.join(', ') : 'Brak wybranych kategorii';
+      document.getElementById('drobOpis').innerText = targetDrob.opis || 'Brak dodatkowego opisu';
+    }
+  }
 </script>
 
 </body>
