@@ -9,7 +9,6 @@
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --card-hover: #334155;
       --primary: #10b981;
       --primary-dark: #059669;
       --accent: #f59e0b;
@@ -36,18 +35,18 @@
 
     .container {
       width: 100%;
-      max-width: 440px;
-      padding-bottom: 40px;
+      max-width: 460px;
+      padding-bottom: 50px;
     }
 
     header {
       text-align: center;
-      margin: 20px 0 28px;
+      margin: 16px 0 24px;
     }
 
     header h1 {
       font-size: 28px;
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       letter-spacing: -0.5px;
     }
 
@@ -61,14 +60,14 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 20px;
+      padding: 18px;
       margin-bottom: 16px;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
     }
 
     label.section-title {
       display: block;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
@@ -78,7 +77,7 @@
 
     select {
       width: 100%;
-      padding: 16px;
+      padding: 15px;
       font-size: 17px;
       font-weight: 600;
       border-radius: 14px;
@@ -98,34 +97,41 @@
       border-color: var(--primary);
     }
 
-    /* Kafelki kategorii pod kciuk */
     .cat-grid {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .cat-item {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .cat-box {
       background: var(--bg);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 14px 16px;
-      cursor: pointer;
       transition: all 0.15s ease;
+      overflow: hidden;
     }
 
-    .cat-item input {
-      position: absolute;
-      opacity: 0;
+    .cat-box.active {
+      border-color: var(--primary);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      padding: 13px 14px;
       cursor: pointer;
+    }
+
+    .cat-header input[type="checkbox"] {
+      display: none;
     }
 
     .cat-icon {
       font-size: 22px;
-      margin-right: 14px;
+      margin-right: 12px;
+      width: 28px;
+      text-align: center;
     }
 
     .cat-text {
@@ -135,7 +141,7 @@
     .cat-title {
       display: block;
       font-weight: 600;
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .cat-sub {
@@ -153,33 +159,53 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       color: transparent;
-      transition: all 0.15s ease;
+      flex-shrink: 0;
     }
 
-    .cat-item:has(input:checked) {
-      border-color: var(--primary);
-      background: rgba(16, 185, 129, 0.1);
-    }
-
-    .cat-item:has(input:checked) .cat-check {
+    .cat-box.active .cat-check {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
     }
 
+    .cat-detail-wrap {
+      display: none;
+      padding: 0 14px 14px 14px;
+    }
+
+    .cat-box.active .cat-detail-wrap {
+      display: block;
+    }
+
+    .cat-detail-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: var(--card);
+      color: var(--text);
+    }
+
+    .cat-detail-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
     textarea {
       width: 100%;
       padding: 14px;
-      font-size: 16px;
+      font-size: 15px;
       font-family: inherit;
       border-radius: 14px;
       border: 2px solid var(--border);
       background: var(--bg);
       color: var(--text);
       resize: vertical;
-      min-height: 110px;
+      min-height: 90px;
     }
 
     textarea:focus {
@@ -197,9 +223,8 @@
       border: none;
       border-radius: 16px;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 6px;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
-      transition: transform 0.1s ease, background 0.15s ease;
     }
 
     button.btn-save:active {
@@ -212,7 +237,6 @@
       margin-top: 14px;
       font-weight: 600;
       font-size: 15px;
-      color: var(--primary);
       min-height: 22px;
     }
 
@@ -254,7 +278,7 @@
     }
 
     .detail-block {
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 14px;
       line-height: 1.5;
     }
@@ -265,7 +289,39 @@
       text-transform: uppercase;
       font-weight: 700;
       display: block;
-      margin-bottom: 3px;
+      margin-bottom: 6px;
+    }
+
+    .wish-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wish-list li {
+      background: var(--card);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .wish-list li strong {
+      color: var(--primary);
+      display: block;
+    }
+
+    .small-gift .wish-list li strong {
+      color: var(--accent);
+    }
+
+    .wish-note {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 2px;
+      display: block;
     }
 
     .hidden {
@@ -278,13 +334,13 @@
 <div class="container">
   <header>
     <h1>🎁 Akcja Prezent</h1>
-    <p>Wybierz siebie i ogarnijmy temat</p>
+    <p>Zaznacz kategorie i doprecyzuj szczegóły</p>
   </header>
 
   <div class="card">
-    <label class="section-title" for="userSelect">1. Kim jesteś?</label>
+    <label class="section-title" for="userSelect">1. Wybierz swoje imię</label>
     <select id="userSelect" onchange="handleUserChange()">
-      <option value="">-- Kliknij i wybierz imię --</option>
+      <option value="">-- Kliknij i wybierz --</option>
       <option value="Artur">Artur</option>
       <option value="Jacek">Jacek</option>
       <option value="Julia">Julia</option>
@@ -293,86 +349,36 @@
     </select>
   </div>
 
-  <!-- ETAP 1: DZIEŃ PIERWSZY (ŻYCZENIA) -->
+  <!-- ETAP 1: DZIEŃ PIERWSZY -->
   <div id="etap1" class="hidden">
     <div class="card">
-      <label class="section-title">2. Co sprawi Ci radość?</label>
-      <div class="cat-grid">
-        <label class="cat-item">
-          <input type="checkbox" value="Gadżety i Tech">
-          <span class="cat-icon">🎧</span>
-          <span class="cat-text">
-            <span class="cat-title">Gadżety i Tech</span>
-            <span class="cat-sub">Akcesoria, elektronika, przydatne bajery</span>
-          </span>
-          <span class="cat-check">✓</span>
-        </label>
-
-        <label class="cat-item">
-          <input type="checkbox" value="Styl i Wygoda">
-          <span class="cat-icon">👕</span>
-          <span class="cat-text">
-            <span class="cat-title">Styl i Wygoda</span>
-            <span class="cat-sub">Ciuchy, dodatki, czapki, skarpety</span>
-          </span>
-          <span class="cat-check">✓</span>
-        </label>
-
-        <label class="cat-item">
-          <input type="checkbox" value="Kultura i Chill">
-          <span class="cat-icon">🎮</span>
-          <span class="cat-text">
-            <span class="cat-title">Kultura i Chill</span>
-            <span class="cat-sub">Książki, gry, planszówki, płyty</span>
-          </span>
-          <span class="cat-check">✓</span>
-        </label>
-
-        <label class="cat-item">
-          <input type="checkbox" value="Smaki i Aromaty">
-          <span class="cat-icon">☕</span>
-          <span class="cat-text">
-            <span class="cat-title">Smaki i Aromaty</span>
-            <span class="cat-sub">Dobra kawa, herbata, słodycze, alko</span>
-          </span>
-          <span class="cat-check">✓</span>
-        </label>
-
-        <label class="cat-item">
-          <input type="checkbox" value="Praktyczne i Do Domu">
-          <span class="cat-icon">🏠</span>
-          <span class="cat-text">
-            <span class="cat-title">Praktyczne i Do Domu</span>
-            <span class="cat-sub">Kubki, świece, kosmetyki, rzeczy na co dzień</span>
-          </span>
-          <span class="cat-check">✓</span>
-        </label>
-      </div>
+      <label class="section-title">2. Wybierz kategorie (możesz kilka)</label>
+      <div class="cat-grid" id="categoriesContainer"></div>
     </div>
 
     <div class="card">
-      <label class="section-title" for="opisInput">3. Konkrety / podpowiedzi</label>
-      <textarea id="opisInput" placeholder="Np. rozmiar M, ulubiona kawa ziarnista, konkretna książka albo czego na pewno NIE kupować..."></textarea>
+      <label class="section-title" for="opisInput">3. Ogólne uwagi / czego NIE kupować</label>
+      <textarea id="opisInput" placeholder="Np. mam uczulenie na orzechy, noszę rozmiar L, nie kupujcie mi skarpetek..."></textarea>
     </div>
 
-    <button class="btn-save" id="saveBtn" onclick="saveWishlist()">Zapisz moje typy</button>
+    <button class="btn-save" id="saveBtn" onclick="saveWishlist()">Zapisz moją listę</button>
     <div id="statusMsg" class="status-toast"></div>
   </div>
 
   <!-- ETAP 2: DZIEŃ DRUGI (WYNIKI LOSOWANIA) -->
   <div id="etap2" class="hidden">
     <div class="card">
-      <label class="section-title">Twoje cele na zakupy</label>
+      <label class="section-title">Twoje wyniki losowania</label>
 
       <div class="result-card">
         <span class="badge">🎁 Prezent Normalny</span>
         <div class="target-name" id="normName">...</div>
         <div class="detail-block">
-          <span class="detail-label">Wybrane kategorie:</span>
-          <span id="normKat">-</span>
+          <span class="detail-label">Wybrane kategorie i konkrety:</span>
+          <ul class="wish-list" id="normKatList"></ul>
         </div>
         <div class="detail-block">
-          <span class="detail-label">Podpowiedź / Opis:</span>
+          <span class="detail-label">Ogólne uwagi:</span>
           <span id="normOpis">-</span>
         </div>
       </div>
@@ -381,11 +387,11 @@
         <span class="badge">🎀 Prezent Drobny</span>
         <div class="target-name" id="drobName">...</div>
         <div class="detail-block">
-          <span class="detail-label">Wybrane kategorie:</span>
-          <span id="drobKat">-</span>
+          <span class="detail-label">Wybrane kategorie i konkrety:</span>
+          <ul class="wish-list" id="drobKatList"></ul>
         </div>
         <div class="detail-block">
-          <span class="detail-label">Podpowiedź / Opis:</span>
+          <span class="detail-label">Ogólne uwagi:</span>
           <span id="drobOpis">-</span>
         </div>
       </div>
@@ -404,6 +410,68 @@
 
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+  // 20 trafnych kategorii prezentowych
+  const KATEGORIE = [
+    { id: 'elektronika', icon: '🔌', title: 'Akcesoria do telefonu / PC', sub: 'Kable, powerbank, podkładka, uchwyt' },
+    { id: 'audio', icon: '🎧', title: 'Audio i muzyka', sub: 'Słuchawki, głośnik, płyty winylowe / CD' },
+    { id: 'gry', icon: '🎮', title: 'Gry wideo i akcesoria', sub: 'Gry na konsolę/PC, karty podarunkowe' },
+    { id: 'planszowki', icon: '🎲', title: 'Planszówki i karcianki', sub: 'Gry towarzyskie, logiczne, puzzle' },
+    { id: 'ksiazki', icon: '📚', title: 'Książki i komiksy', sub: 'Kryminały, fantastyka, reportaże, poradniki' },
+    { id: 'ubrania', icon: '👕', title: 'Ubrania i bluzy', sub: 'Koszulki, bluzy, dresy, czapki' },
+    { id: 'skarpety', icon: '🧦', title: 'Śmieszne skarpety i kapcie', sub: 'Kolorowe wzory, ciepłe kapcie domowe' },
+    { id: 'dodatki', icon: '🎒', title: 'Torby, plecaki, portfele', sub: 'Nerki, paski, etui, okulary' },
+    { id: 'bizuteria', icon: '⌚', title: 'Zegarki i biżuteria', sub: 'Bransoletki, łańcuszki, paski do zegarka' },
+    { id: 'kosmetyki', icon: '🧴', title: 'Kosmetyki i pielęgnacja', sub: 'Kremy, zestawy pod prysznic, pielęgnacja brody' },
+    { id: 'perfumy', icon: '✨', title: 'Perfumy i zapachy', sub: 'Wody toaletowe, mgiełki, odlewki' },
+    { id: 'kawa', icon: '☕', title: 'Kawa i herbata', sub: 'Kawa ziarnista, sypane herbaty, yerba, matchy' },
+    { id: 'slodycze', icon: '🍫', title: 'Słodycze i przekąski', sub: 'Dobre czekolady, bakalie, nietypowe smaki' },
+    { id: 'kuchnia', icon: '🍳', title: 'Gadżety kuchenne i kubki', sub: 'Kubki termiczne, bidony, akcesoria do gotowania' },
+    { id: 'dom', icon: '🕯️', title: 'Wystrój domu i klimat', sub: 'Świece zapachowe, lampki LED, koce, poduszki' },
+    { id: 'sport', icon: '🏋️', title: 'Sport i siłownia', sub: 'Bidony, gumy, ręczniki, odzież sportowa' },
+    { id: 'podroze', icon: '🧭', title: 'Podróże i outdoor', sub: 'Termosy, latarki, organizery, scyzoryki' },
+    { id: 'auto', icon: '🚗', title: 'Samochód i garaż', sub: 'Kosmetyki autodetailingowe, zapachy, narzędzia' },
+    { id: 'diy', icon: '🎨', title: 'Hobby i kreatywność', sub: 'Zestawy do składania, klocki, rysowanie' },
+    { id: 'vouchery', icon: '🎟️', title: 'Bilety i karty podarunkowe', sub: 'Kino, Empik, Allegro, wydarzenia' }
+  ];
+
+  // Wygeneruj listę kategorii w HTML
+  function renderCategories() {
+    const container = document.getElementById('categoriesContainer');
+    container.innerHTML = KATEGORIE.map(kat => `
+      <div class="cat-box" id="box-${kat.id}">
+        <label class="cat-header" onclick="toggleCategory('${kat.id}', event)">
+          <input type="checkbox" id="chk-${kat.id}" value="${kat.title}">
+          <span class="cat-icon">${kat.icon}</span>
+          <span class="cat-text">
+            <span class="cat-title">${kat.title}</span>
+            <span class="cat-sub">${kat.sub}</span>
+          </span>
+          <span class="cat-check">✓</span>
+        </label>
+        <div class="cat-detail-wrap">
+          <input type="text" class="cat-detail-input" id="det-${kat.id}" placeholder="Doprecyzuj (np. rozmiar, ulubiona marka, konkretny tytuł)...">
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function toggleCategory(id, event) {
+    // Zapobiegaj podwójnemu wywołaniu przy kliknięciu w label
+    if (event) event.preventDefault();
+    const chk = document.getElementById(`chk-${id}`);
+    const box = document.getElementById(`box-${id}`);
+    chk.checked = !chk.checked;
+    
+    if (chk.checked) {
+      box.classList.add('active');
+      document.getElementById(`det-${id}`).focus();
+    } else {
+      box.classList.remove('active');
+    }
+  }
+
+  renderCategories();
+
   async function handleUserChange() {
     const imie = document.getElementById('userSelect').value;
     const statusMsg = document.getElementById('statusMsg');
@@ -419,17 +487,30 @@
       document.getElementById('etap1').classList.remove('hidden');
       document.getElementById('etap2').classList.add('hidden');
       
-      // Wyczyść przed załadowaniem
+      // Reset formularza
       document.getElementById('opisInput').value = 'Ładowanie...';
-      document.querySelectorAll('.cat-item input').forEach(cb => cb.checked = false);
+      KATEGORIE.forEach(kat => {
+        document.getElementById(`chk-${kat.id}`).checked = false;
+        document.getElementById(`det-${kat.id}`).value = '';
+        document.getElementById(`box-${kat.id}`).classList.remove('active');
+      });
 
-      const { data, error } = await db.from('prezentownik').select('*').eq('imie', imie).single();
+      const { data } = await db.from('prezentownik').select('*').eq('imie', imie).single();
       
       if (data) {
         document.getElementById('opisInput').value = data.opis || '';
-        document.querySelectorAll('.cat-item input').forEach(cb => {
-          cb.checked = (data.kategorie || []).includes(cb.value);
-        });
+        const savedKats = data.kategorie || {};
+        
+        // Przywróć zapisane kategorie i ich doprecyzowania
+        if (typeof savedKats === 'object' && !Array.isArray(savedKats)) {
+          KATEGORIE.forEach(kat => {
+            if (savedKats[kat.title] !== undefined) {
+              document.getElementById(`chk-${kat.id}`).checked = true;
+              document.getElementById(`det-${kat.id}`).value = savedKats[kat.title];
+              document.getElementById(`box-${kat.id}`).classList.add('active');
+            }
+          });
+        }
       } else {
         document.getElementById('opisInput').value = '';
       }
@@ -443,19 +524,28 @@
   async function saveWishlist() {
     const imie = document.getElementById('userSelect').value;
     const opis = document.getElementById('opisInput').value;
-    const kategorie = Array.from(document.querySelectorAll('.cat-item input:checked')).map(cb => cb.value);
     const btn = document.getElementById('saveBtn');
     const statusMsg = document.getElementById('statusMsg');
+
+    // Zbierz zaznaczone kategorie wraz z ich doprecyzowaniem jako obiekt JSON
+    const wybraneKategorie = {};
+    KATEGORIE.forEach(kat => {
+      const chk = document.getElementById(`chk-${kat.id}`);
+      if (chk.checked) {
+        const det = document.getElementById(`det-${kat.id}`).value.trim();
+        wybraneKategorie[kat.title] = det;
+      }
+    });
 
     btn.innerText = 'Zapisywanie...';
     btn.disabled = true;
 
     const { error } = await db
       .from('prezentownik')
-      .update({ kategorie: kategorie, opis: opis })
+      .update({ kategorie: wybraneKategorie, opis: opis })
       .eq('imie', imie);
 
-    btn.innerText = 'Zapisz moje typy';
+    btn.innerText = 'Zapisz moją listę';
     btn.disabled = false;
 
     if (error) {
@@ -465,6 +555,20 @@
       statusMsg.style.color = '#10b981';
       statusMsg.innerText = '✅ Zapisano w bazie! Możesz zamknąć stronę.';
     }
+  }
+
+  function renderWishList(elementId, katObj) {
+    const ul = document.getElementById(elementId);
+    if (!katObj || typeof katObj !== 'object' || Object.keys(katObj).length === 0) {
+      ul.innerHTML = '<li>Brak wybranych kategorii</li>';
+      return;
+    }
+    ul.innerHTML = Object.entries(katObj).map(([nazwa, doprecyzowanie]) => `
+      <li>
+        <strong>${nazwa}</strong>
+        <span class="wish-note">${doprecyzowanie ? '👉 ' + doprecyzowanie : 'Brak dodatkowych uwag'}</span>
+      </li>
+    `).join('');
   }
 
   async function loadDrawResults(imie) {
@@ -484,14 +588,14 @@
 
     if (targetNorm) {
       document.getElementById('normName').innerText = targetNorm.imie;
-      document.getElementById('normKat').innerText = (targetNorm.kategorie && targetNorm.kategorie.length > 0) ? targetNorm.kategorie.join(', ') : 'Brak wybranych kategorii';
-      document.getElementById('normOpis').innerText = targetNorm.opis || 'Brak dodatkowego opisu';
+      renderWishList('normKatList', targetNorm.kategorie);
+      document.getElementById('normOpis').innerText = targetNorm.opis || 'Brak dodatkowych uwag';
     }
 
     if (targetDrob) {
       document.getElementById('drobName').innerText = targetDrob.imie;
-      document.getElementById('drobKat').innerText = (targetDrob.kategorie && targetDrob.kategorie.length > 0) ? targetDrob.kategorie.join(', ') : 'Brak wybranych kategorii';
-      document.getElementById('drobOpis').innerText = targetDrob.opis || 'Brak dodatkowego opisu';
+      renderWishList('drobKatList', targetDrob.kategorie);
+      document.getElementById('drobOpis').innerText = targetDrob.opis || 'Brak dodatkowych uwag';
     }
   }
 </script>
