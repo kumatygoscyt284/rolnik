@@ -12,6 +12,7 @@
       --primary: #10b981;
       --primary-dark: #059669;
       --accent: #f59e0b;
+      --danger: #ef4444;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --border: #334155;
@@ -75,7 +76,7 @@
       margin-bottom: 12px;
     }
 
-    select {
+    select, input[type="text"].cmd-input {
       width: 100%;
       padding: 15px;
       font-size: 17px;
@@ -84,6 +85,9 @@
       border: 2px solid var(--border);
       background-color: var(--bg);
       color: var(--text);
+    }
+
+    select {
       appearance: none;
       background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
       background-repeat: no-repeat;
@@ -92,7 +96,7 @@
       cursor: pointer;
     }
 
-    select:focus {
+    select:focus, input[type="text"].cmd-input:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -223,7 +227,7 @@
       border: none;
       border-radius: 16px;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 12px;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
     }
 
@@ -238,6 +242,7 @@
       font-weight: 600;
       font-size: 15px;
       min-height: 22px;
+      line-height: 1.4;
     }
 
     /* Karty wyników (Etap 2) */
@@ -324,6 +329,34 @@
       display: block;
     }
 
+    /* Panel Admina / Test */
+    .admin-report {
+      margin-top: 16px;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .admin-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-row:last-child {
+      border-bottom: none;
+    }
+
+    .cmd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
     .hidden {
       display: none;
     }
@@ -334,7 +367,7 @@
 <div class="container">
   <header>
     <h1>🎁 Akcja Prezent</h1>
-    <p>Zaznacz kategorie i doprecyzuj szczegóły</p>
+    <p id="headerSub">Zaznacz kategorie i doprecyzuj szczegóły</p>
   </header>
 
   <div class="card">
@@ -346,7 +379,25 @@
       <option value="Julia">Julia</option>
       <option value="Adam">Adam</option>
       <option value="Aga">Aga</option>
+      <option value="test">test</option>
     </select>
+  </div>
+
+  <!-- PANEL KOMEND (DLA UŻYTKOWNIKA "test") -->
+  <div id="adminPanel" class="hidden">
+    <div class="card">
+      <label class="section-title" for="cmdInput">Panel sterowania (Komendy)</label>
+      <input type="text" id="cmdInput" class="cmd-input" placeholder="Wpisz: TEST, NEXT, PREV lub RESET" autocapitalize="characters">
+      <button class="btn-save" id="cmdBtn" onclick="runAdminCommand()">Wyślij</button>
+      <div class="cmd-hint">
+        • <b>TEST</b> – sprawdź, kto już wypełnił listę<br>
+        • <b>NEXT</b> – uruchom losowanie (Dzień 2)<br>
+        • <b>PREV</b> – cofnij do Dnia 1 (bez kasowania danych)<br>
+        • <b>RESET</b> – wyczyść wszystko do zera i wróć do Dnia 1
+      </div>
+      <div id="adminStatus" class="status-toast"></div>
+      <div id="adminReportBox" class="admin-report hidden"></div>
+    </div>
   </div>
 
   <!-- ETAP 1: DZIEŃ PIERWSZY -->
@@ -403,14 +454,18 @@
   // === KONFIGURACJA SUPABASE ===
   const SUPABASE_URL = 'https://pppffuqqcmizvowfdqjd.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_Ct12fROLnHCfhqyXB0y8Xg_348YMTb3';
-  
-  // ZMIEŃ NA 2 JUTRO, KIEDY WPISZESZ WYNIKI W SUPABASE!
-  const AKTUALNY_ETAP = 1; 
-  // =============================
-
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  // 20 trafnych kategorii prezentowych
+  // Ustawione losowanie: Kto robi prezent -> [Duży prezent, Mały prezent]
+  const USTAWIONE_PARY = {
+    'Artur': { duzy: 'Julia', maly: 'Jacek' },
+    'Jacek': { duzy: 'Adam',  maly: 'Artur' },
+    'Julia': { duzy: 'Artur', maly: 'Aga' },
+    'Aga':   { duzy: 'Jacek', maly: 'Adam' },
+    'Adam':  { duzy: 'Aga',   maly: 'Julia' }
+  };
+
+  // Lista kategorii (w tym nowe, poprawione ortograficznie)
   const KATEGORIE = [
     { id: 'elektronika', icon: '🔌', title: 'Akcesoria do telefonu / PC', sub: 'Kable, powerbank, podkładka, uchwyt' },
     { id: 'audio', icon: '🎧', title: 'Audio i muzyka', sub: 'Słuchawki, głośnik, płyty winylowe / CD' },
@@ -423,18 +478,21 @@
     { id: 'bizuteria', icon: '⌚', title: 'Zegarki i biżuteria', sub: 'Bransoletki, łańcuszki, paski do zegarka' },
     { id: 'kosmetyki', icon: '🧴', title: 'Kosmetyki i pielęgnacja', sub: 'Kremy, zestawy pod prysznic, pielęgnacja brody' },
     { id: 'perfumy', icon: '✨', title: 'Perfumy i zapachy', sub: 'Wody toaletowe, mgiełki, odlewki' },
-    { id: 'kawa', icon: '☕', title: 'Kawa i herbata', sub: 'Kawa ziarnista, sypane herbaty, yerba, matchy' },
+    { id: 'relaks', icon: '🛁', title: 'Relaks i odpoczynek', sub: 'Kremy do masażu, pianki, sole do kąpieli' },
+    { id: 'kawa', icon: '☕', title: 'Kawa i herbata', sub: 'Kawa ziarnista, sypane herbaty, yerba, matcha' },
     { id: 'slodycze', icon: '🍫', title: 'Słodycze i przekąski', sub: 'Dobre czekolady, bakalie, nietypowe smaki' },
+    { id: 'zuzywalne', icon: '🧃', title: 'Zużywalne rzeczy', sub: 'Syrop do saturatora, masło, mleko i inne zapasy' },
     { id: 'kuchnia', icon: '🍳', title: 'Gadżety kuchenne i kubki', sub: 'Kubki termiczne, bidony, akcesoria do gotowania' },
     { id: 'dom', icon: '🕯️', title: 'Wystrój domu i klimat', sub: 'Świece zapachowe, lampki LED, koce, poduszki' },
     { id: 'sport', icon: '🏋️', title: 'Sport i siłownia', sub: 'Bidony, gumy, ręczniki, odzież sportowa' },
     { id: 'podroze', icon: '🧭', title: 'Podróże i outdoor', sub: 'Termosy, latarki, organizery, scyzoryki' },
     { id: 'auto', icon: '🚗', title: 'Samochód i garaż', sub: 'Kosmetyki autodetailingowe, zapachy, narzędzia' },
     { id: 'diy', icon: '🎨', title: 'Hobby i kreatywność', sub: 'Zestawy do składania, klocki, rysowanie' },
+    { id: 'edukacja', icon: '🌍', title: 'Edukacja i wiedza', sub: 'Słownik ortograficzny, mapa świata, atlasy' },
+    { id: 'zabawne', icon: '😂', title: 'Zabawna drobnostka', sub: 'Tabletki śmiechu i inne śmieszne gadżety' },
     { id: 'vouchery', icon: '🎟️', title: 'Bilety i karty podarunkowe', sub: 'Kino, Empik, Allegro, wydarzenia' }
   ];
 
-  // Wygeneruj listę kategorii w HTML
   function renderCategories() {
     const container = document.getElementById('categoriesContainer');
     container.innerHTML = KATEGORIE.map(kat => `
@@ -456,7 +514,6 @@
   }
 
   function toggleCategory(id, event) {
-    // Zapobiegaj podwójnemu wywołaniu przy kliknięciu w label
     if (event) event.preventDefault();
     const chk = document.getElementById(`chk-${id}`);
     const box = document.getElementById(`box-${id}`);
@@ -472,22 +529,37 @@
 
   renderCategories();
 
+  // Sprawdź aktualny etap zapisany w bazie (domyślnie 1)
+  async function getCurrentStage() {
+    const { data } = await db.from('prezentownik').select('etap').limit(1).single();
+    return (data && data.etap) ? data.etap : 1;
+  }
+
   async function handleUserChange() {
     const imie = document.getElementById('userSelect').value;
-    const statusMsg = document.getElementById('statusMsg');
-    statusMsg.innerText = '';
+    document.getElementById('statusMsg').innerText = '';
+    document.getElementById('adminStatus').innerText = '';
+    document.getElementById('adminReportBox').classList.add('hidden');
     
-    if (!imie) {
-      document.getElementById('etap1').classList.add('hidden');
-      document.getElementById('etap2').classList.add('hidden');
+    document.getElementById('etap1').classList.add('hidden');
+    document.getElementById('etap2').classList.add('hidden');
+    document.getElementById('adminPanel').classList.add('hidden');
+
+    if (!imie) return;
+
+    // Tryb administratora / testów
+    if (imie === 'test') {
+      document.getElementById('adminPanel').classList.remove('hidden');
+      document.getElementById('cmdInput').value = '';
       return;
     }
 
-    if (AKTUALNY_ETAP === 1) {
+    const aktualnyEtap = await getCurrentStage();
+
+    if (aktualnyEtap === 1) {
+      document.getElementById('headerSub').innerText = 'Zaznacz kategorie i doprecyzuj szczegóły';
       document.getElementById('etap1').classList.remove('hidden');
-      document.getElementById('etap2').classList.add('hidden');
       
-      // Reset formularza
       document.getElementById('opisInput').value = 'Ładowanie...';
       KATEGORIE.forEach(kat => {
         document.getElementById(`chk-${kat.id}`).checked = false;
@@ -501,7 +573,6 @@
         document.getElementById('opisInput').value = data.opis || '';
         const savedKats = data.kategorie || {};
         
-        // Przywróć zapisane kategorie i ich doprecyzowania
         if (typeof savedKats === 'object' && !Array.isArray(savedKats)) {
           KATEGORIE.forEach(kat => {
             if (savedKats[kat.title] !== undefined) {
@@ -514,8 +585,8 @@
       } else {
         document.getElementById('opisInput').value = '';
       }
-    } else if (AKTUALNY_ETAP === 2) {
-      document.getElementById('etap1').classList.add('hidden');
+    } else {
+      document.getElementById('headerSub').innerText = 'Dzień losowania! Sprawdź, komu robisz prezent';
       document.getElementById('etap2').classList.remove('hidden');
       loadDrawResults(imie);
     }
@@ -527,7 +598,6 @@
     const btn = document.getElementById('saveBtn');
     const statusMsg = document.getElementById('statusMsg');
 
-    // Zbierz zaznaczone kategorie wraz z ich doprecyzowaniem jako obiekt JSON
     const wybraneKategorie = {};
     KATEGORIE.forEach(kat => {
       const chk = document.getElementById(`chk-${kat.id}`);
@@ -579,7 +649,7 @@
     
     if (!user || !user.prezent_normalny || !user.prezent_drobny) {
       document.getElementById('normName').innerText = 'Brak danych';
-      document.getElementById('drobName').innerText = 'Losowanie jeszcze trwa!';
+      document.getElementById('drobName').innerText = 'Losowanie jeszcze nie ruszyło!';
       return;
     }
 
@@ -597,6 +667,85 @@
       renderWishList('drobKatList', targetDrob.kategorie);
       document.getElementById('drobOpis').innerText = targetDrob.opis || 'Brak dodatkowych uwag';
     }
+  }
+
+  // Obsługa komend z użytkownika "test"
+  async function runAdminCommand() {
+    const cmd = document.getElementById('cmdInput').value.trim().toUpperCase();
+    const status = document.getElementById('adminStatus');
+    const reportBox = document.getElementById('adminReportBox');
+    const btn = document.getElementById('cmdBtn');
+
+    reportBox.classList.add('hidden');
+    btn.disabled = true;
+    btn.innerText = 'Wykonywanie...';
+
+    if (cmd === 'TEST') {
+      const { data: allUsers, error } = await db.from('prezentownik').select('*').order('imie');
+      if (error) {
+        status.style.color = '#ef4444';
+        status.innerText = '❌ Błąd: ' + error.message;
+      } else {
+        const currentStage = (allUsers[0] && allUsers[0].etap) ? allUsers[0].etap : 1;
+        status.style.color = '#10b981';
+        status.innerText = `📊 Status bazy (Aktualny etap: Dzień ${currentStage})`;
+        
+        let readyCount = 0;
+        const rowsHtml = allUsers.map(u => {
+          const katCount = (u.kategorie && typeof u.kategorie === 'object') ? Object.keys(u.kategorie).length : 0;
+          const hasOpis = u.opis && u.opis.trim().length > 0;
+          const isReady = katCount > 0 || hasOpis;
+          if (isReady) readyCount++;
+
+          return `
+            <div class="admin-row">
+              <strong>${u.imie}</strong>
+              <span>${isReady ? `✅ Wypełnione (${katCount} kat.)` : '❌ Pusto'}</span>
+            </div>
+          `;
+        }).join('');
+
+        reportBox.innerHTML = rowsHtml + `<div style="margin-top:10px; font-weight:bold; text-align:center;">Gotowe: ${readyCount} / ${allUsers.length} osób</div>`;
+        reportBox.classList.remove('hidden');
+      }
+
+    } else if (cmd === 'NEXT') {
+      // Zapisz ustawione pary i przełącz wszystkich na etap 2
+      for (const [kto, pary] of Object.entries(USTAWIONE_PARY)) {
+        await db.from('prezentownik').update({
+          prezent_normalny: pary.duzy,
+          prezent_drobny: pary.maly,
+          etap: 2
+        }).eq('imie', kto);
+      }
+      status.style.color = '#10b981';
+      status.innerText = '🎉 Przełączono na Dzień 2 (Losowanie)! Wybierz teraz dowolne imię z listy, aby przetestować.';
+
+    } else if (cmd === 'PREV') {
+      await db.from('prezentownik').update({ etap: 1 }).neq('imie', '');
+      status.style.color = '#f59e0b';
+      status.innerText = '↩️ Cofnięto na Dzień 1 (wpisane życzenia zostały zachowane).';
+
+    } else if (cmd === 'RESET') {
+      // Wyczyść wszystkie pola i wróć do etapu 1
+      await db.from('prezentownik').update({
+        kategorie: {},
+        opis: '',
+        prezent_normalny: '',
+        prezent_drobny: '',
+        etap: 1
+      }).neq('imie', '');
+      
+      status.style.color = '#10b981';
+      status.innerText = '🧹 Wyczyszczono całą bazę do zera! Strona wróciła do Dnia 1.';
+
+    } else {
+      status.style.color = '#ef4444';
+      status.innerText = '❓ Nieznana komenda. Wpisz: TEST, NEXT, PREV lub RESET';
+    }
+
+    btn.disabled = false;
+    btn.innerText = 'Wyślij';
   }
 </script>
 
